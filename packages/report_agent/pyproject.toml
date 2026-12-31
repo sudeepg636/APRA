@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "report-agent"
+version = "1.0.0"
+description = "Local, offline report-writing agent: VTU-format reports as DOCX, PDF, Markdown and HTML (Ollama + Qwen)"
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2.0", "python-docx>=1.1", "lxml", "Pillow", "pypdf"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+report-agent = "report_agent.cli:main"
+
+[tool.setuptools]
+packages = ["report_agent"]
+
+# NOTE: presets/, assets/ (logos) and templates/ live next to the package, so install in EDITABLE mode:
+#       pip install -e .
+# A plain `pip install .` would copy only the python files and the logos/presets would not be found.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]

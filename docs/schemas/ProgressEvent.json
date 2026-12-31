@@ -1,0 +1,132 @@
+{
+  "$defs": {
+    "AgentName": {
+      "enum": [
+        "coordinator",
+        "retrieval",
+        "orchestrator",
+        "citation",
+        "report"
+      ],
+      "title": "AgentName",
+      "type": "string"
+    },
+    "TaskStatus": {
+      "enum": [
+        "queued",
+        "running",
+        "completed",
+        "partial",
+        "failed",
+        "blocked",
+        "needs_human_review"
+      ],
+      "title": "TaskStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Emitted by long-running subroutines (spec 38.5).",
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "subtask_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subtask Id"
+    },
+    "agent_name": {
+      "$ref": "#/$defs/AgentName"
+    },
+    "operation": {
+      "title": "Operation",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/TaskStatus"
+    },
+    "progress_current": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Progress Current",
+      "type": "integer"
+    },
+    "progress_total": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Progress Total"
+    },
+    "progress_unit": {
+      "default": "items",
+      "title": "Progress Unit",
+      "type": "string"
+    },
+    "started_at": {
+      "title": "Started At",
+      "type": "string"
+    },
+    "finished_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Finished At"
+    },
+    "artifact_refs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Artifact Refs",
+      "type": "array"
+    },
+    "metrics": {
+      "additionalProperties": true,
+      "title": "Metrics",
+      "type": "object"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "errors": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Errors",
+      "type": "array"
+    }
+  },
+  "required": [
+    "task_id",
+    "agent_name",
+    "operation",
+    "status"
+  ],
+  "title": "ProgressEvent",
+  "type": "object"
+}

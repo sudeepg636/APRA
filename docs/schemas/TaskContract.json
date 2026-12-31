@@ -1,0 +1,197 @@
+{
+  "$defs": {
+    "AgentName": {
+      "enum": [
+        "coordinator",
+        "retrieval",
+        "orchestrator",
+        "citation",
+        "report"
+      ],
+      "title": "AgentName",
+      "type": "string"
+    },
+    "QualityMode": {
+      "enum": [
+        "FAST",
+        "DEEP"
+      ],
+      "title": "QualityMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Created by the Orchestrator before a task runs (spec 38.2).",
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "parent_task_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Task Id"
+    },
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "project_id": {
+      "default": "default",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "agent_name": {
+      "$ref": "#/$defs/AgentName"
+    },
+    "subroutine_name": {
+      "title": "Subroutine Name",
+      "type": "string"
+    },
+    "task_type": {
+      "title": "Task Type",
+      "type": "string"
+    },
+    "input_artifact_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Input Artifact Ids",
+      "type": "array"
+    },
+    "dependency_task_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Dependency Task Ids",
+      "type": "array"
+    },
+    "expected_output_schema": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Output Schema"
+    },
+    "required_artifact_types": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Required Artifact Types",
+      "type": "array"
+    },
+    "completion_checks": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Completion Checks",
+      "type": "array"
+    },
+    "quality_thresholds": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Quality Thresholds",
+      "type": "object"
+    },
+    "max_retries": {
+      "default": 2,
+      "maximum": 10,
+      "minimum": 0,
+      "title": "Max Retries",
+      "type": "integer"
+    },
+    "timeout_seconds": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Timeout Seconds"
+    },
+    "resource_profile": {
+      "default": "B",
+      "title": "Resource Profile",
+      "type": "string"
+    },
+    "quality_mode": {
+      "$ref": "#/$defs/QualityMode",
+      "default": "DEEP"
+    },
+    "reasoning_mode": {
+      "default": false,
+      "title": "Reasoning Mode",
+      "type": "boolean"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "started_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Started At"
+    },
+    "finished_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Finished At"
+    },
+    "idempotency_key": {
+      "default": "",
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "checkpoint_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Checkpoint Ref"
+    }
+  },
+  "required": [
+    "request_id",
+    "agent_name",
+    "subroutine_name",
+    "task_type"
+  ],
+  "title": "TaskContract",
+  "type": "object"
+}

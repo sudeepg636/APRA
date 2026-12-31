@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720" font-family="Calibri, Arial, sans-serif"
+  data-pptx-master="apra_final_master" data-pptx-master-name="APRA Final"
+  data-pptx-layout="content_lit_survey" data-pptx-layout-name="APRA Literature Survey Table">
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="master-header-band" x="0" y="0" width="1280" height="62" fill="#002060"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <g id="page-title-slot" data-pptx-placeholder="title" data-pptx-bounds="340 62 600 40">
+    <text id="page-title-carrier" data-pptx-carrier="true" x="640" y="90" fill="#7F7F7F" font-family="Times New Roman, Georgia, serif" font-size="26" font-weight="bold" text-anchor="middle">{{PAGE_TITLE}}</text>
+  </g>
+  <g id="lit-survey-note-slot" data-pptx-placeholder="body" data-pptx-idx="3" data-pptx-bounds="1040 66 216 30">
+    <text id="lit-survey-note-carrier" data-pptx-carrier="true" x="1256" y="88" fill="#6B7280" font-size="14" text-anchor="end">{{SECTION_NAME}}</text>
+  </g>
+  <g id="content-table-slot" data-pptx-placeholder="object" data-pptx-idx="2" data-pptx-bounds="32 104 1216 572">
+    <text id="content-table-carrier" data-pptx-carrier="true" x="48" y="138" fill="#6B7280" font-size="18">{{CONTENT_AREA}}</text>
+  </g>
+  <g id="footer-page-slot" data-pptx-placeholder="body" data-pptx-idx="13" data-pptx-bounds="1124 680 132 30">
+    <text id="footer-page-carrier" data-pptx-carrier="true" x="1256" y="701" fill="#6B7280" font-size="14" text-anchor="end">{{PAGE_NUM}}</text>
+  </g>
+  <g id="header-dept-slot" data-pptx-placeholder="body" data-pptx-idx="12" data-pptx-bounds="24 6 1232 50">
+    <text id="header-dept-carrier" data-pptx-carrier="true" x="640" y="44" fill="#FFFFFF" font-family="Bahnschrift, Arial, sans-serif" font-size="34" font-weight="bold" text-anchor="middle">{{DEPARTMENT}}</text>
+  </g>
+</svg>

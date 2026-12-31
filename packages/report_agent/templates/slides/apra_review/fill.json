@@ -1,0 +1,11 @@
+{
+ "title_case": "title",
+ "guide": "block",
+ "lit_columns": ["Title of the paper", "Author(s)", "Year", "Methodology", "Drawbacks", "Improvements"],
+ "lit_widths": [20, 13, 6, 21, 20, 20],
+ "lit_rows_per_slide": 3,
+ "table_rows_per_slide": 8,
+ "table_header": "0F4761",
+ "table_bands": ["FFFFFF", "EEF3F8"],
+ "table_font_pt": 11
+}

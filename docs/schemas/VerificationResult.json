@@ -1,0 +1,115 @@
+{
+  "$defs": {
+    "CheckStatus": {
+      "enum": [
+        "passed",
+        "failed",
+        "not_run"
+      ],
+      "title": "CheckStatus",
+      "type": "string"
+    },
+    "SupportStatus": {
+      "description": "Claim verification outcome (spec 38.4, Citation and Evidence Agent).",
+      "enum": [
+        "supported",
+        "partially_supported",
+        "unsupported",
+        "contradicted",
+        "not_verifiable"
+      ],
+      "title": "SupportStatus",
+      "type": "string"
+    },
+    "VerificationMethod": {
+      "description": "Who decided: these must never be mixed up in a report (spec 38.4).",
+      "enum": [
+        "deterministic",
+        "nli_model",
+        "llm_audit",
+        "human"
+      ],
+      "title": "VerificationMethod",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "claim_id": {
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/SupportStatus"
+    },
+    "method": {
+      "$ref": "#/$defs/VerificationMethod"
+    },
+    "source_ids_checked": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Source Ids Checked",
+      "type": "array"
+    },
+    "evidence_excerpts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Excerpts",
+      "type": "array"
+    },
+    "explanation": {
+      "default": "",
+      "title": "Explanation",
+      "type": "string"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Score"
+    },
+    "checks": {
+      "additionalProperties": {
+        "$ref": "#/$defs/CheckStatus"
+      },
+      "title": "Checks",
+      "type": "object"
+    },
+    "critical_failures": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Critical Failures",
+      "type": "array"
+    },
+    "requires_manual_review": {
+      "default": false,
+      "title": "Requires Manual Review",
+      "type": "boolean"
+    },
+    "verifier_version": {
+      "default": "",
+      "title": "Verifier Version",
+      "type": "string"
+    },
+    "checked_at": {
+      "title": "Checked At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "claim_id",
+    "status",
+    "method"
+  ],
+  "title": "VerificationResult",
+  "type": "object"
+}

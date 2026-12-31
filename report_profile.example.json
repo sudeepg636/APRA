@@ -1,0 +1,51 @@
+{
+  "_comment": "Sample front-matter details for reports. Copy to report_profile.json and edit, or let APRA ask you the first time it writes a report.",
+  "course_code": "BCS685",
+  "course_name": "Major Project Phase - I",
+  "degree": "Bachelor of Engineering",
+  "branch": "CSE",
+  "branch_full": "Computer Science and Engineering",
+  "academic_year": "2026-27",
+  "university": "Example Technological University",
+  "university_address": "University Road, Example City",
+  "institution": "Example College of Engineering",
+  "institution_approval": "",
+  "institution_address": "College Road, Example City",
+  "department": "CSE",
+  "place": "Example City",
+  "students": [
+    {
+      "name": "Asha Rao",
+      "usn": "1AB23CS001"
+    },
+    {
+      "name": "Kiran Kumar",
+      "usn": "1AB23CS002"
+    },
+    {
+      "name": "Neha Shetty",
+      "usn": "1AB23CS003"
+    },
+    {
+      "name": "Rahul Nair",
+      "usn": "1AB23CS004"
+    }
+  ],
+  "guide": {
+    "name": "Mrs. Priya Sharma",
+    "designation": "Assistant Professor",
+    "department": "CSE"
+  },
+  "hod": {
+    "name": "Dr. Ramesh Iyer",
+    "designation": "HoD",
+    "department": "CSE"
+  },
+  "principal": "Dr. Suresh Menon",
+  "coordinator": {
+    "name": "Mrs. Lakshmi Hegde",
+    "designation": "Assistant Professor",
+    "department": "CSE"
+  },
+  "projects": []
+}

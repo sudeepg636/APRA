@@ -1,0 +1,1278 @@
+{
+  "$defs": {
+    "Border": {
+      "properties": {
+        "style": {
+          "default": "single",
+          "enum": [
+            "none",
+            "single",
+            "double",
+            "dashed",
+            "dotted"
+          ],
+          "title": "Style",
+          "type": "string"
+        },
+        "width_pt": {
+          "default": 0.75,
+          "title": "Width Pt",
+          "type": "number"
+        },
+        "color": {
+          "default": "000000",
+          "title": "Color",
+          "type": "string"
+        }
+      },
+      "title": "Border",
+      "type": "object"
+    },
+    "CodeBlock": {
+      "properties": {
+        "type": {
+          "const": "code",
+          "default": "code",
+          "title": "Type",
+          "type": "string"
+        },
+        "language": {
+          "default": "text",
+          "title": "Language",
+          "type": "string"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "CodeBlock",
+      "type": "object"
+    },
+    "Diagram": {
+      "description": "Rendered to a PNG in Stage 4, then handled like a Figure.\n\nGive EITHER `source` (raw mermaid / graphviz text) OR `steps` (a plain step list that\nflowchart.py turns into valid mermaid - the safe route for small local models).",
+      "properties": {
+        "type": {
+          "const": "diagram",
+          "default": "diagram",
+          "title": "Type",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "caption": {
+          "title": "Caption",
+          "type": "string"
+        },
+        "engine": {
+          "default": "mermaid",
+          "enum": [
+            "mermaid",
+            "graphviz"
+          ],
+          "title": "Engine",
+          "type": "string"
+        },
+        "source": {
+          "default": "",
+          "title": "Source",
+          "type": "string"
+        },
+        "steps": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Steps"
+        },
+        "direction": {
+          "default": "TD",
+          "enum": [
+            "TD",
+            "LR"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "width_cm": {
+          "default": 14.0,
+          "title": "Width Cm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "caption"
+      ],
+      "title": "Diagram",
+      "type": "object"
+    },
+    "Equation": {
+      "properties": {
+        "type": {
+          "const": "equation",
+          "default": "equation",
+          "title": "Type",
+          "type": "string"
+        },
+        "latex": {
+          "title": "Latex",
+          "type": "string"
+        },
+        "number": {
+          "default": true,
+          "title": "Number",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "latex"
+      ],
+      "title": "Equation",
+      "type": "object"
+    },
+    "Figure": {
+      "properties": {
+        "type": {
+          "const": "figure",
+          "default": "figure",
+          "title": "Type",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "caption": {
+          "title": "Caption",
+          "type": "string"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "width_cm": {
+          "default": 14.0,
+          "title": "Width Cm",
+          "type": "number"
+        },
+        "align": {
+          "default": "center",
+          "enum": [
+            "left",
+            "center",
+            "right",
+            "justify"
+          ],
+          "title": "Align",
+          "type": "string"
+        },
+        "border": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Border"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "caption"
+      ],
+      "title": "Figure",
+      "type": "object"
+    },
+    "Guide": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "designation": {
+          "default": "Assistant Professor",
+          "title": "Designation",
+          "type": "string"
+        },
+        "department": {
+          "default": "",
+          "title": "Department",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Guide",
+      "type": "object"
+    },
+    "Heading": {
+      "properties": {
+        "type": {
+          "const": "heading",
+          "default": "heading",
+          "title": "Type",
+          "type": "string"
+        },
+        "level": {
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Level",
+          "type": "integer"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "numbered": {
+          "default": true,
+          "title": "Numbered",
+          "type": "boolean"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextStyle"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "in_toc": {
+          "default": true,
+          "title": "In Toc",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "level",
+        "text"
+      ],
+      "title": "Heading",
+      "type": "object"
+    },
+    "ImageBlock": {
+      "description": "An image with no caption and no number (logos, emblems).",
+      "properties": {
+        "type": {
+          "const": "image",
+          "default": "image",
+          "title": "Type",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "width_cm": {
+          "default": 5.0,
+          "title": "Width Cm",
+          "type": "number"
+        },
+        "align": {
+          "default": "center",
+          "enum": [
+            "left",
+            "center",
+            "right",
+            "justify"
+          ],
+          "title": "Align",
+          "type": "string"
+        },
+        "space_after_pt": {
+          "default": 6,
+          "title": "Space After Pt",
+          "type": "number"
+        },
+        "space_before_pt": {
+          "default": 0,
+          "title": "Space Before Pt",
+          "type": "number"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "ImageBlock",
+      "type": "object"
+    },
+    "ListBlock": {
+      "properties": {
+        "type": {
+          "const": "list",
+          "default": "list",
+          "title": "Type",
+          "type": "string"
+        },
+        "ordered": {
+          "default": false,
+          "title": "Ordered",
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "$ref": "#/$defs/Run"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextStyle"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "ListBlock",
+      "type": "object"
+    },
+    "Meta": {
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subtitle"
+        },
+        "document_type": {
+          "default": "Project Report",
+          "title": "Document Type",
+          "type": "string"
+        },
+        "course_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Course Code"
+        },
+        "course_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Course Name"
+        },
+        "degree": {
+          "default": "Bachelor of Engineering",
+          "title": "Degree",
+          "type": "string"
+        },
+        "branch": {
+          "default": "",
+          "title": "Branch",
+          "type": "string"
+        },
+        "branch_full": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Branch Full"
+        },
+        "semester": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Semester"
+        },
+        "academic_year": {
+          "default": "",
+          "title": "Academic Year",
+          "type": "string"
+        },
+        "university": {
+          "default": "Visvesvaraya Technological University",
+          "title": "University",
+          "type": "string"
+        },
+        "university_address": {
+          "default": "Jnana Sangama, Belagavi - 590018",
+          "title": "University Address",
+          "type": "string"
+        },
+        "institution": {
+          "default": "",
+          "title": "Institution",
+          "type": "string"
+        },
+        "institution_approval": {
+          "default": "Approved by AICTE New Delhi | Affiliated to VTU, Belagavi,",
+          "title": "Institution Approval",
+          "type": "string"
+        },
+        "institution_address": {
+          "default": "",
+          "title": "Institution Address",
+          "type": "string"
+        },
+        "department": {
+          "default": "",
+          "title": "Department",
+          "type": "string"
+        },
+        "place": {
+          "default": "",
+          "title": "Place",
+          "type": "string"
+        },
+        "students": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Student"
+          },
+          "title": "Students",
+          "type": "array"
+        },
+        "guide": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Guide"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "hod": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Guide"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "principal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Principal"
+        },
+        "logo_university": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logo University"
+        },
+        "logo_college": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logo College"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "Meta",
+      "type": "object"
+    },
+    "PageBreak": {
+      "properties": {
+        "type": {
+          "const": "page_break",
+          "default": "page_break",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "title": "PageBreak",
+      "type": "object"
+    },
+    "Paragraph": {
+      "properties": {
+        "type": {
+          "const": "paragraph",
+          "default": "paragraph",
+          "title": "Type",
+          "type": "string"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/Run"
+              },
+              "type": "array"
+            }
+          ],
+          "title": "Text"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextStyle"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "border": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Border"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Paragraph",
+      "type": "object"
+    },
+    "Run": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextStyle"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "superscript": {
+          "default": false,
+          "title": "Superscript",
+          "type": "boolean"
+        },
+        "subscript": {
+          "default": false,
+          "title": "Subscript",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Run",
+      "type": "object"
+    },
+    "Section": {
+      "description": "A top-level unit: front-matter page, chapter, references, appendix...",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "cover",
+            "certificate",
+            "declaration",
+            "acknowledgement",
+            "abstract",
+            "toc",
+            "list_of_figures",
+            "list_of_tables",
+            "chapter",
+            "references",
+            "appendix",
+            "gallery",
+            "custom"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "page_numbering": {
+          "default": "arabic",
+          "enum": [
+            "roman",
+            "arabic",
+            "none"
+          ],
+          "title": "Page Numbering",
+          "type": "string"
+        },
+        "restart_numbering": {
+          "default": false,
+          "title": "Restart Numbering",
+          "type": "boolean"
+        },
+        "new_page": {
+          "default": true,
+          "title": "New Page",
+          "type": "boolean"
+        },
+        "show_title": {
+          "default": true,
+          "title": "Show Title",
+          "type": "boolean"
+        },
+        "layout": {
+          "default": "normal",
+          "enum": [
+            "normal",
+            "cover"
+          ],
+          "title": "Layout",
+          "type": "string"
+        },
+        "blocks": {
+          "default": [],
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "code": "#/$defs/CodeBlock",
+                "diagram": "#/$defs/Diagram",
+                "equation": "#/$defs/Equation",
+                "figure": "#/$defs/Figure",
+                "heading": "#/$defs/Heading",
+                "image": "#/$defs/ImageBlock",
+                "list": "#/$defs/ListBlock",
+                "page_break": "#/$defs/PageBreak",
+                "paragraph": "#/$defs/Paragraph",
+                "signatures": "#/$defs/SignatureBlock",
+                "spacer": "#/$defs/Spacer",
+                "table": "#/$defs/TableBlock"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Heading"
+              },
+              {
+                "$ref": "#/$defs/Paragraph"
+              },
+              {
+                "$ref": "#/$defs/ListBlock"
+              },
+              {
+                "$ref": "#/$defs/TableBlock"
+              },
+              {
+                "$ref": "#/$defs/Figure"
+              },
+              {
+                "$ref": "#/$defs/Diagram"
+              },
+              {
+                "$ref": "#/$defs/ImageBlock"
+              },
+              {
+                "$ref": "#/$defs/SignatureBlock"
+              },
+              {
+                "$ref": "#/$defs/CodeBlock"
+              },
+              {
+                "$ref": "#/$defs/Equation"
+              },
+              {
+                "$ref": "#/$defs/PageBreak"
+              },
+              {
+                "$ref": "#/$defs/Spacer"
+              }
+            ]
+          },
+          "title": "Blocks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "title": "Section",
+      "type": "object"
+    },
+    "SignatureBlock": {
+      "description": "Signature lines side by side: a rule above each, label + name + designation below.",
+      "properties": {
+        "type": {
+          "const": "signatures",
+          "default": "signatures",
+          "title": "Type",
+          "type": "string"
+        },
+        "signers": {
+          "items": {
+            "$ref": "#/$defs/Signer"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Signers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "signers"
+      ],
+      "title": "SignatureBlock",
+      "type": "object"
+    },
+    "Signer": {
+      "properties": {
+        "label": {
+          "default": "",
+          "title": "Label",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "designation": {
+          "default": "",
+          "title": "Designation",
+          "type": "string"
+        },
+        "department": {
+          "default": "",
+          "title": "Department",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Signer",
+      "type": "object"
+    },
+    "Spacer": {
+      "properties": {
+        "type": {
+          "const": "spacer",
+          "default": "spacer",
+          "title": "Type",
+          "type": "string"
+        },
+        "lines": {
+          "default": 1,
+          "title": "Lines",
+          "type": "integer"
+        }
+      },
+      "title": "Spacer",
+      "type": "object"
+    },
+    "Student": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "usn": {
+          "title": "Usn",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "usn"
+      ],
+      "title": "Student",
+      "type": "object"
+    },
+    "TableBlock": {
+      "properties": {
+        "type": {
+          "const": "table",
+          "default": "table",
+          "title": "Type",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption"
+        },
+        "caption_position": {
+          "default": "above",
+          "enum": [
+            "above",
+            "below"
+          ],
+          "title": "Caption Position",
+          "type": "string"
+        },
+        "header": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Header",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "col_widths_pct": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Col Widths Pct"
+        },
+        "col_align": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "left",
+                  "center",
+                  "right",
+                  "justify"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Col Align"
+        },
+        "header_bg": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "D9D9D9",
+          "title": "Header Bg"
+        },
+        "borders": {
+          "$ref": "#/$defs/Border",
+          "default": {
+            "style": "single",
+            "width_pt": 0.75,
+            "color": "000000"
+          }
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextStyle"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "header",
+        "rows"
+      ],
+      "title": "TableBlock",
+      "type": "object"
+    },
+    "TextStyle": {
+      "properties": {
+        "font": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Font"
+        },
+        "size_pt": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size Pt"
+        },
+        "bold": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bold"
+        },
+        "italic": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Italic"
+        },
+        "underline": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Underline"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9A-Fa-f]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "align": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "center",
+                "right",
+                "justify"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Align"
+        },
+        "line_spacing": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Spacing"
+        },
+        "space_before_pt": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Space Before Pt"
+        },
+        "space_after_pt": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Space After Pt"
+        },
+        "first_line_indent_cm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Line Indent Cm"
+        },
+        "all_caps": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "All Caps"
+        }
+      },
+      "title": "TextStyle",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "spec_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Spec Version",
+      "type": "string"
+    },
+    "preset": {
+      "default": "vtu_mini_project",
+      "title": "Preset",
+      "type": "string"
+    },
+    "template_docx": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Template Docx"
+    },
+    "meta": {
+      "$ref": "#/$defs/Meta"
+    },
+    "style_overrides": {
+      "additionalProperties": {
+        "$ref": "#/$defs/TextStyle"
+      },
+      "default": {},
+      "title": "Style Overrides",
+      "type": "object"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/Section"
+      },
+      "title": "Sections",
+      "type": "array"
+    },
+    "references": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "References",
+      "type": "array"
+    },
+    "output_formats": {
+      "default": [
+        "docx",
+        "pdf"
+      ],
+      "items": {
+        "enum": [
+          "docx",
+          "pdf",
+          "md",
+          "html"
+        ],
+        "type": "string"
+      },
+      "title": "Output Formats",
+      "type": "array"
+    },
+    "auto_front_matter": {
+      "default": false,
+      "title": "Auto Front Matter",
+      "type": "boolean"
+    },
+    "front_matter_text": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "default": {},
+      "title": "Front Matter Text",
+      "type": "object"
+    }
+  },
+  "required": [
+    "meta",
+    "sections"
+  ],
+  "title": "ReportSpec",
+  "type": "object"
+}

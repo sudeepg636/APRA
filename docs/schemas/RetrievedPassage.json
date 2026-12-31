@@ -1,0 +1,109 @@
+{
+  "description": "A search hit. Scores explain the ranking; they are NOT evidence of support.",
+  "properties": {
+    "rank": {
+      "title": "Rank",
+      "type": "integer"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    },
+    "canonical_id": {
+      "title": "Canonical Id",
+      "type": "string"
+    },
+    "document_id": {
+      "title": "Document Id",
+      "type": "string"
+    },
+    "filename": {
+      "title": "Filename",
+      "type": "string"
+    },
+    "page_number": {
+      "title": "Page Number",
+      "type": "integer"
+    },
+    "chunk_index": {
+      "title": "Chunk Index",
+      "type": "integer"
+    },
+    "section_heading": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Section Heading"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "vector_distance": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vector Distance"
+    },
+    "keyword_score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Keyword Score"
+    },
+    "rerank_score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rerank Score"
+    },
+    "fused_score": {
+      "title": "Fused Score",
+      "type": "number"
+    },
+    "retrieval_methods": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Retrieval Methods",
+      "type": "array"
+    }
+  },
+  "required": [
+    "rank",
+    "source_id",
+    "canonical_id",
+    "document_id",
+    "filename",
+    "page_number",
+    "chunk_index",
+    "text",
+    "fused_score"
+  ],
+  "title": "RetrievedPassage",
+  "type": "object"
+}

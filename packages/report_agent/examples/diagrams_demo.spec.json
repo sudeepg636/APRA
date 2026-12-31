@@ -1,0 +1,204 @@
+{
+  "spec_version": "1.0",
+  "preset": "vtu_mini_project",
+  "template_docx": "templates/vtu_mini_project_template.docx",
+  "meta": {
+    "title": "Packet Sniffing with Anomaly Detection",
+    "document_type": "Mini Project Report",
+    "course_code": "BIC586",
+    "course_name": "MINI PROJECT",
+    "branch": "CSE - (IoT & CSBT)",
+    "semester": "5th",
+    "academic_year": "2025-2026",
+    "institution": "East Point College of Engineering and Technology",
+    "department": "Dept. of CSE - (IoT & CSBT)",
+    "place": "Bengaluru",
+    "students": [
+      {
+        "name": "Asha Rao",
+        "usn": "1AB23CS006"
+      },
+      {
+        "name": "Kiran Kumar",
+        "usn": "1AB23CS019"
+      },
+      {
+        "name": "Neha Shetty",
+        "usn": "1AB23CS025"
+      },
+      {
+        "name": "Rahul Nair",
+        "usn": "1AB23CS059"
+      }
+    ],
+    "guide": {
+      "name": "Mrs. Priya Sharma",
+      "designation": "Assistant Professor",
+      "department": "Dept. of CSE - (IoT & CSBT), EPCET"
+    },
+    "hod": {
+      "name": "Dr. Ramesh Iyer",
+      "designation": "Professor & HoD",
+      "department": "Dept. of CSE - (IoT & CSBT), EPCET"
+    },
+    "principal": "Dr. Suresh Menon"
+  },
+  "sections": [
+    {
+      "id": "abstract",
+      "kind": "abstract",
+      "title": "ABSTRACT",
+      "page_numbering": "roman",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "With the rapid growth of computer networks, ensuring secure communication has become a critical challenge."
+        }
+      ]
+    },
+    {
+      "id": "ch1",
+      "kind": "chapter",
+      "title": "INTRODUCTION",
+      "page_numbering": "arabic",
+      "restart_numbering": true,
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "INTRODUCTION"
+        },
+        {
+          "type": "paragraph",
+          "text": "Packet sniffing is the process of monitoring and capturing network packets that travel across a network."
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "OBJECTIVES"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "To capture real-time network packets",
+            "To detect abnormal or suspicious network behaviour"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch3",
+      "kind": "chapter",
+      "title": "SYSTEM DESIGN AND MODELLING",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "SYSTEM ARCHITECTURE"
+        },
+        {
+          "type": "paragraph",
+          "text": "The sniffer feeds raw packets to a parser, the detector scores each flow and the alert module notifies the administrator."
+        },
+        {
+          "type": "diagram",
+          "id": "fig_arch",
+          "caption": "System architecture (Graphviz)",
+          "engine": "graphviz",
+          "width_cm": 15,
+          "source": "digraph G {\n rankdir=LR; node [shape=box, style=rounded];\n NIC -> Sniffer -> Parser -> Detector -> Alerts;\n Detector -> Database;\n Alerts -> Admin;\n}"
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "FLOWCHART"
+        },
+        {
+          "type": "paragraph",
+          "text": "The flowchart below is generated from a plain step list, so no diagram syntax needs to be written by hand."
+        },
+        {
+          "type": "diagram",
+          "id": "fig_flow",
+          "caption": "Detection flow (from a step list)",
+          "width_cm": 9,
+          "steps": [
+            "Start",
+            "Capture packets",
+            "Extract features",
+            "Anomaly detected? yes->Raise alert, no->Capture packets",
+            "Raise alert",
+            "Log event",
+            "End"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "SEQUENCE OF OPERATION"
+        },
+        {
+          "type": "diagram",
+          "id": "fig_seq",
+          "caption": "Sequence diagram (raw Mermaid)",
+          "width_cm": 13,
+          "source": "sequenceDiagram\n participant S as Sniffer\n participant D as Detector\n participant A as Admin\n S->>D: packet features\n D->>D: score flow\n D-->>A: alert if anomalous"
+        }
+      ]
+    },
+    {
+      "id": "ch5",
+      "kind": "chapter",
+      "title": "TESTING & RESULT",
+      "blocks": [
+        {
+          "type": "table",
+          "id": "tbl_tests",
+          "caption": "Test cases",
+          "header": [
+            "ID",
+            "Scenario",
+            "Expected",
+            "Result"
+          ],
+          "rows": [
+            [
+              "TC1",
+              "Port scan",
+              "Alert raised",
+              "Pass"
+            ],
+            [
+              "TC2",
+              "Normal browsing",
+              "No alert",
+              "Pass"
+            ]
+          ],
+          "col_widths_pct": [
+            10,
+            35,
+            35,
+            20
+          ],
+          "col_align": [
+            "center",
+            "left",
+            "left",
+            "center"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "S. Axelsson, \"Intrusion detection systems: A survey and taxonomy,\" Chalmers Univ. of Technology, Tech. Rep. 99-15, 2000."
+  ],
+  "output_formats": [
+    "docx",
+    "pdf",
+    "md",
+    "html"
+  ]
+}

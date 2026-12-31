@@ -1,0 +1,540 @@
+[
+ {
+  "id": "rag-1",
+  "question": "What two kinds of memory does RAG combine?",
+  "papers": [
+   "2005.11401.pdf"
+  ],
+  "pages": {
+   "2005.11401.pdf": [
+    1,
+    2,
+    3,
+    7
+   ]
+  },
+  "evidence": {
+   "2005.11401.pdf": "non-parametric memory"
+  },
+  "expected": "a pre-trained seq2seq model (parametric memory) and a dense vector index of Wikipedia (non-parametric memory)"
+ },
+ {
+  "id": "rag-2",
+  "question": "Which retriever does RAG use?",
+  "papers": [
+   "2005.11401.pdf"
+  ],
+  "pages": {
+   "2005.11401.pdf": [
+    2
+   ]
+  },
+  "evidence": {
+   "2005.11401.pdf": "dense passage retriever"
+  },
+  "expected": "the Dense Passage Retriever (DPR), a pre-trained neural retriever over a dense vector index"
+ },
+ {
+  "id": "rag-3",
+  "question": "Which generator model does RAG use?",
+  "papers": [
+   "2005.11401.pdf"
+  ],
+  "pages": {
+   "2005.11401.pdf": [
+    3,
+    17,
+    18
+   ]
+  },
+  "evidence": {
+   "2005.11401.pdf": "bart-large"
+  },
+  "expected": "BART-large, a pre-trained seq2seq transformer"
+ },
+ {
+  "id": "rag-4",
+  "question": "What is the difference between RAG-Sequence and RAG-Token?",
+  "papers": [
+   "2005.11401.pdf"
+  ],
+  "pages": {
+   "2005.11401.pdf": [
+    3,
+    4,
+    17
+   ]
+  },
+  "evidence": {
+   "2005.11401.pdf": "rag-token model"
+  },
+  "expected": "RAG-Sequence uses the same retrieved document for the whole sequence; RAG-Token can use a different document per token"
+ },
+ {
+  "id": "rag-5",
+  "question": "How large is the Wikipedia index used by RAG?",
+  "papers": [
+   "2005.11401.pdf"
+  ],
+  "pages": {
+   "2005.11401.pdf": [
+    4,
+    19
+   ]
+  },
+  "evidence": {
+   "2005.11401.pdf": "21m"
+  },
+  "expected": "the December 2018 Wikipedia dump split into 21M 100-word chunks"
+ },
+ {
+  "id": "rag-6",
+  "question": "What Exact Match score does RAG reach on Natural Questions?",
+  "papers": [
+   "2005.11401.pdf"
+  ],
+  "pages": {
+   "2005.11401.pdf": [
+    6,
+    19
+   ]
+  },
+  "evidence": {
+   "2005.11401.pdf": "44.5"
+  },
+  "expected": "RAG-Sequence 44.5 EM on Natural Questions (open-domain QA)"
+ },
+ {
+  "id": "rag-7",
+  "question": "How can RAG's knowledge be updated without retraining?",
+  "papers": [
+   "2005.11401.pdf"
+  ],
+  "pages": {
+   "2005.11401.pdf": [
+    7
+   ]
+  },
+  "evidence": {
+   "2005.11401.pdf": "hot-swapping"
+  },
+  "expected": "by replacing (hot-swapping) the non-parametric memory / document index"
+ },
+ {
+  "id": "rag-8",
+  "question": "On which fact verification dataset is RAG evaluated?",
+  "papers": [
+   "2005.11401.pdf"
+  ],
+  "pages": {
+   "2005.11401.pdf": [
+    2,
+    5,
+    6,
+    7
+   ]
+  },
+  "evidence": {
+   "2005.11401.pdf": "fever"
+  },
+  "expected": "FEVER"
+ },
+ {
+  "id": "realm-1",
+  "question": "What does REALM add to language model pre-training?",
+  "papers": [
+   "realm.pdf"
+  ],
+  "pages": {
+   "realm.pdf": [
+    1
+   ]
+  },
+  "evidence": {
+   "realm.pdf": "latent knowledge retriever"
+  },
+  "expected": "a latent knowledge retriever that attends over documents from a large corpus such as Wikipedia"
+ },
+ {
+  "id": "realm-2",
+  "question": "How is REALM's retriever trained?",
+  "papers": [
+   "realm.pdf"
+  ],
+  "pages": {
+   "realm.pdf": [
+    1,
+    2
+   ]
+  },
+  "evidence": {
+   "realm.pdf": "backpropagating through a retrieval step"
+  },
+  "expected": "unsupervised, with masked language modelling as the learning signal, backpropagating through retrieval"
+ },
+ {
+  "id": "realm-3",
+  "question": "How does REALM make retrieval over millions of documents efficient?",
+  "papers": [
+   "realm.pdf"
+  ],
+  "pages": {
+   "realm.pdf": [
+    2,
+    4,
+    10
+   ]
+  },
+  "evidence": {
+   "realm.pdf": "maximum inner product search"
+  },
+  "expected": "Maximum Inner Product Search (MIPS) with asynchronously refreshed document embeddings"
+ },
+ {
+  "id": "realm-4",
+  "question": "Which benchmarks is REALM evaluated on?",
+  "papers": [
+   "realm.pdf"
+  ],
+  "pages": {
+   "realm.pdf": [
+    2,
+    6
+   ]
+  },
+  "evidence": {
+   "realm.pdf": "webquestions"
+  },
+  "expected": "Open-QA benchmarks: NaturalQuestions-Open, WebQuestions, CuratedTrec"
+ },
+ {
+  "id": "realm-5",
+  "question": "By how much does REALM outperform previous methods?",
+  "papers": [
+   "realm.pdf"
+  ],
+  "pages": {
+   "realm.pdf": [
+    1,
+    2
+   ]
+  },
+  "evidence": {
+   "realm.pdf": "4-16%"
+  },
+  "expected": "4-16% absolute accuracy over previous state of the art on Open-QA"
+ },
+ {
+  "id": "realm-6",
+  "question": "What is salient span masking in REALM?",
+  "papers": [
+   "realm.pdf"
+  ],
+  "pages": {
+   "realm.pdf": [
+    5,
+    8,
+    12
+   ]
+  },
+  "evidence": {
+   "realm.pdf": "salient span masking"
+  },
+  "expected": "masking spans that need world knowledge (named entities, dates) during pre-training"
+ },
+ {
+  "id": "realm-7",
+  "question": "What is the null document in REALM?",
+  "papers": [
+   "realm.pdf"
+  ],
+  "pages": {
+   "realm.pdf": [
+    5,
+    7,
+    11
+   ]
+  },
+  "evidence": {
+   "realm.pdf": "null document"
+  },
+  "expected": "an empty document added to the top-k so the model can choose not to retrieve anything"
+ },
+ {
+  "id": "dpr-1",
+  "question": "What architecture does Dense Passage Retrieval use?",
+  "papers": [
+   "1000.pdf"
+  ],
+  "pages": {
+   "1000.pdf": [
+    2
+   ]
+  },
+  "evidence": {
+   "1000.pdf": "dual-encoder"
+  },
+  "expected": "a dual-encoder (bi-encoder) of two BERT models for questions and passages"
+ },
+ {
+  "id": "dpr-2",
+  "question": "How does DPR compare with BM25 for top-20 retrieval accuracy?",
+  "papers": [
+   "1000.pdf"
+  ],
+  "pages": {
+   "1000.pdf": [
+    1
+   ]
+  },
+  "evidence": {
+   "1000.pdf": "9%-19%"
+  },
+  "expected": "DPR beats a strong Lucene-BM25 system by 9%-19% absolute in top-20 passage retrieval accuracy"
+ },
+ {
+  "id": "dpr-3",
+  "question": "What are in-batch negatives in DPR training?",
+  "papers": [
+   "1000.pdf"
+  ],
+  "pages": {
+   "1000.pdf": [
+    4
+   ]
+  },
+  "evidence": {
+   "1000.pdf": "in-batch negatives"
+  },
+  "expected": "the other questions' gold passages in the same mini-batch are used as negatives"
+ },
+ {
+  "id": "dpr-4",
+  "question": "Which similarity function does DPR use?",
+  "papers": [
+   "1000.pdf"
+  ],
+  "pages": {
+   "1000.pdf": [
+    3
+   ]
+  },
+  "evidence": {
+   "1000.pdf": "dot product"
+  },
+  "expected": "the dot product of the question and passage vectors"
+ },
+ {
+  "id": "dpr-5",
+  "question": "Which library does DPR use for fast search over passage vectors?",
+  "papers": [
+   "1000.pdf"
+  ],
+  "pages": {
+   "1000.pdf": [
+    2,
+    3,
+    7
+   ]
+  },
+  "evidence": {
+   "1000.pdf": "faiss"
+  },
+  "expected": "FAISS"
+ },
+ {
+  "id": "survey-1",
+  "question": "What three paradigms of RAG does the survey describe?",
+  "papers": [
+   "2312.10997.pdf"
+  ],
+  "pages": {
+   "2312.10997.pdf": [
+    1,
+    2,
+    4,
+    5
+   ]
+  },
+  "evidence": {
+   "2312.10997.pdf": "modular rag"
+  },
+  "expected": "Naive RAG, Advanced RAG and Modular RAG"
+ },
+ {
+  "id": "survey-2",
+  "question": "What problems of LLMs does RAG address according to the survey?",
+  "papers": [
+   "2312.10997.pdf"
+  ],
+  "pages": {
+   "2312.10997.pdf": [
+    1,
+    3,
+    5,
+    8
+   ]
+  },
+  "evidence": {
+   "2312.10997.pdf": "hallucination"
+  },
+  "expected": "hallucination, outdated knowledge, and non-transparent, untraceable reasoning"
+ },
+ {
+  "id": "survey-3",
+  "question": "What are the three main parts of a RAG framework in the survey?",
+  "papers": [
+   "2312.10997.pdf"
+  ],
+  "pages": {
+   "2312.10997.pdf": [
+    1
+   ]
+  },
+  "evidence": {
+   "2312.10997.pdf": "tripartite foundation"
+  },
+  "expected": "retrieval, generation and augmentation techniques"
+ },
+ {
+  "id": "survey-4",
+  "question": "What does Naive RAG consist of?",
+  "papers": [
+   "2312.10997.pdf"
+  ],
+  "pages": {
+   "2312.10997.pdf": [
+    3,
+    5,
+    9
+   ]
+  },
+  "evidence": {
+   "2312.10997.pdf": "retrieve-read"
+  },
+  "expected": "indexing, retrieval and generation, a 'Retrieve-Read' framework"
+ },
+ {
+  "id": "survey-5",
+  "question": "Which metrics does the survey list for evaluating RAG?",
+  "papers": [
+   "2312.10997.pdf"
+  ],
+  "pages": {
+   "2312.10997.pdf": [
+    12,
+    14,
+    15
+   ]
+  },
+  "evidence": {
+   "2312.10997.pdf": "context relevance"
+  },
+  "expected": "quality scores such as context relevance, answer faithfulness and answer relevance"
+ },
+ {
+  "id": "survey-6",
+  "question": "How does the survey compare RAG with fine-tuning?",
+  "papers": [
+   "2312.10997.pdf"
+  ],
+  "pages": {
+   "2312.10997.pdf": [
+    5
+   ]
+  },
+  "evidence": {
+   "2312.10997.pdf": "tailored textbook"
+  },
+  "expected": "RAG is like a tailored textbook, ideal for precise information retrieval; fine-tuning is like a student internalising knowledge, suited to replicating specific structures, styles or formats"
+ },
+ {
+  "id": "cross-1",
+  "question": "Which papers use Wikipedia as their retrieval corpus?",
+  "papers": [
+   "2005.11401.pdf",
+   "realm.pdf",
+   "1000.pdf"
+  ],
+  "pages": {
+   "2005.11401.pdf": [
+    1,
+    2
+   ],
+   "realm.pdf": [
+    1,
+    2
+   ],
+   "1000.pdf": [
+    4
+   ]
+  },
+  "evidence": {
+   "2005.11401.pdf": "dense vector index of wikipedia",
+   "realm.pdf": "large corpus such as wikipedia",
+   "1000.pdf": "english wikipedia dump"
+  },
+  "expected": "RAG, REALM and DPR all retrieve from Wikipedia"
+ },
+ {
+  "id": "cross-2",
+  "question": "How do RAG and REALM differ in how they are trained?",
+  "papers": [
+   "2005.11401.pdf",
+   "realm.pdf"
+  ],
+  "pages": {
+   "2005.11401.pdf": [
+    3
+   ],
+   "realm.pdf": [
+    1
+   ]
+  },
+  "evidence": {
+   "2005.11401.pdf": "we jointly train the retriever and generator",
+   "realm.pdf": "using masked language modeling as the learning signal"
+  },
+  "expected": "REALM pre-trains the retriever with masked LM; RAG fine-tunes a pre-trained retriever and generator end to end"
+ },
+ {
+  "id": "none-1",
+  "question": "What GPU price did the RAG authors pay for training?",
+  "papers": [],
+  "pages": {},
+  "evidence": {},
+  "expected": "not in the papers"
+ },
+ {
+  "id": "none-2",
+  "question": "Which mobile app ships REALM to end users?",
+  "papers": [],
+  "pages": {},
+  "evidence": {},
+  "expected": "not in the papers"
+ },
+ {
+  "id": "none-3",
+  "question": "What is the population of the city where DPR was developed?",
+  "papers": [],
+  "pages": {},
+  "evidence": {},
+  "expected": "not in the papers"
+ },
+ {
+  "id": "none-4",
+  "question": "How does RAG perform on medical image segmentation?",
+  "papers": [],
+  "pages": {},
+  "evidence": {},
+  "expected": "not in the papers"
+ },
+ {
+  "id": "none-5",
+  "question": "Which programming language does the survey recommend for beginners?",
+  "papers": [],
+  "pages": {},
+  "evidence": {},
+  "expected": "not in the papers"
+ }
+]

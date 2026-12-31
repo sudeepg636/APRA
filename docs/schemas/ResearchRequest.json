@@ -1,0 +1,107 @@
+{
+  "$defs": {
+    "QualityMode": {
+      "enum": [
+        "FAST",
+        "DEEP"
+      ],
+      "title": "QualityMode",
+      "type": "string"
+    },
+    "TaskType": {
+      "description": "What the user asked for (spec 10).",
+      "enum": [
+        "single_paper_summary",
+        "multi_paper_comparison",
+        "literature_review",
+        "research_gap_analysis",
+        "experiment_plan",
+        "topic_discovery",
+        "question_answering"
+      ],
+      "title": "TaskType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "project_id": {
+      "default": "default",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "user_question": {
+      "title": "User Question",
+      "type": "string"
+    },
+    "task_type": {
+      "$ref": "#/$defs/TaskType"
+    },
+    "topic": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Topic"
+    },
+    "source_scope": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Source Scope",
+      "type": "array"
+    },
+    "quality_mode": {
+      "$ref": "#/$defs/QualityMode",
+      "default": "DEEP"
+    },
+    "reasoning_mode": {
+      "default": false,
+      "title": "Reasoning Mode",
+      "type": "boolean"
+    },
+    "local_only": {
+      "default": true,
+      "title": "Local Only",
+      "type": "boolean"
+    },
+    "required_deliverables": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Required Deliverables",
+      "type": "array"
+    },
+    "constraints": {
+      "additionalProperties": true,
+      "title": "Constraints",
+      "type": "object"
+    },
+    "acceptance_criteria": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Acceptance Criteria",
+      "type": "array"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_question",
+    "task_type"
+  ],
+  "title": "ResearchRequest",
+  "type": "object"
+}

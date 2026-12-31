@@ -1,0 +1,136 @@
+{
+  "name": "apra_phase1",
+  "source_file": "APRA (1)_merged (1).pdf",
+  "sha256": "1194e1f498c579a65200c05dacbb90bb44861938fddefb960ad3b9e03e08380c",
+  "created": "2026-12-07T22:28:41",
+  "base": "vtu_phase1",
+  "chapters": [
+    "INTRODUCTION",
+    "LITERATURE SURVEY",
+    "REQUIREMENT SPECIFICATION",
+    "SYSTEM DESIGN",
+    "AGENT DESIGN AND AI MODEL ARCHITECTURE",
+    "TECHNOLOGY STACK, ALGORITHMS, AND DESIGN PATTERNS",
+    "SYSTEM DEPLOYMENT ARCHITECTURE AND RISK ANALYSIS",
+    "USE CASE ANALYSIS AND USER INTERFACE DESIGN",
+    "ADVANTAGES, LIMITATIONS, AND FUTURE ENHANCEMENTS",
+    "CONCLUSION"
+  ],
+  "outline": {
+    "INTRODUCTION": [
+      "Background Study",
+      "Problem Statement",
+      "Existing Systems",
+      "Proposed System",
+      "Aim of the Project",
+      "Objectives of the Project",
+      "Scope of the Project",
+      "Summary"
+    ],
+    "LITERATURE SURVEY": [
+      "Overview of Literature Review Methodology",
+      "Review of AI Research Assistant Tools",
+      "LLM-Based Agent Frameworks",
+      "RAG and Knowledge Retrieval Systems",
+      "Local LLM Deployment Techniques",
+      "Comparative Analysis Table",
+      "Research Gaps Identified",
+      "Summary"
+    ],
+    "REQUIREMENT SPECIFICATION": [
+      "Hardware Requirements",
+      "Software Requirements",
+      "Development Environment",
+      "Functional Requirements",
+      "Non-Functional Requirements",
+      "Use Case Identification",
+      "Summary"
+    ],
+    "SYSTEM DESIGN": [
+      "System Architecture Overview",
+      "High-Level Architecture Diagram Description",
+      "Agentic Pipeline Design",
+      "RAG Module Design",
+      "Hybrid Model Architecture (API + Ollama)",
+      "Data Flow Diagram",
+      "UML Diagrams",
+      "Database and Storage Design",
+      "API Design and Endpoint Specifications",
+      "Summary"
+    ],
+    "AGENT DESIGN AND AI MODEL ARCHITECTURE": [
+      "Agent Design Philosophy",
+      "Orchestrator Agent Design",
+      "Retrieval-Augmented Generation Pipeline",
+      "Large Language Model Integration",
+      "Knowledge Graph Agent Design"
+    ],
+    "TECHNOLOGY STACK, ALGORITHMS, AND DESIGN PATTERNS": [
+      "Technology Stack",
+      "Key Algorithms",
+      "Design Patterns Applied",
+      "Security and Privacy Design"
+    ],
+    "SYSTEM DEPLOYMENT ARCHITECTURE AND RISK ANALYSIS": [
+      "Deployment Architecture",
+      "Scalability Considerations",
+      "Risk Analysis",
+      "Ethical Considerations"
+    ],
+    "USE CASE ANALYSIS AND USER INTERFACE DESIGN": [
+      "Primary Use Cases",
+      "User Interface Design",
+      "Accessibility and Internationalisation"
+    ],
+    "ADVANTAGES, LIMITATIONS, AND FUTURE ENHANCEMENTS": [
+      "Advantages of the Proposed System",
+      "Limitations",
+      "Future Enhancements"
+    ],
+    "CONCLUSION": []
+  },
+  "detected": [
+    "cover, certificate, declaration, acknowledgement, abstract pages (as vtu_phase1)",
+    "page border on cover and front matter only; '2026-27' centred at the foot of front pages",
+    "chapter pages: italic header (title | academic year) with 1.5 pt rule; footer (Dept. | page) with rule",
+    "headings: 'CHAPTER n: TITLE' bold 16 pt, sections bold 14 pt, colour #0F4761, left aligned",
+    "body: Times New Roman 12, justified, 1.5 spacing, 0.5 inch first-line indent",
+    "captions: 'Figure n.m – text' bold italic below; 'Table n.m: text' bold above",
+    "contents: borderless table Chapter No. | Description | Page No., sections listed",
+    "chapter outline: 10 chapters with their sections (info.json 'outline')"
+  ],
+  "notes": [
+    "built from a PDF (no .docx of the final report on disk): values measured with PyMuPDF",
+    "List of Figures / List of Tables pages still use the dotted-leader list, not the PDF's tables"
+  ],
+  "logos": [
+    "college",
+    "college_full",
+    "university"
+  ],
+  "project": "APRA - Agentic Personal Research Assistant",
+  "team": {
+    "students": [
+      {
+        "name": "Asha Rao",
+        "usn": "1AB23CS006"
+      },
+      {
+        "name": "Kiran Kumar",
+        "usn": "1AB23CS019"
+      },
+      {
+        "name": "Neha Shetty",
+        "usn": "1AB23CS025"
+      },
+      {
+        "name": "Rahul Nair",
+        "usn": "1AB23CS059"
+      }
+    ],
+    "guide": {
+      "name": "Mrs. Priya Sharma",
+      "designation": "Assistant Professor"
+    }
+  }
+}

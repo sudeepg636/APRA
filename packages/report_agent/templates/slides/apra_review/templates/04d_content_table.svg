@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="1280" height="720" viewBox="0 0 1280 720" font-family="Calibri, Arial, sans-serif"
+  data-pptx-master="apra_review_master" data-pptx-master-name="APRA Review"
+  data-pptx-layout="content_table" data-pptx-layout-name="APRA Table">
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="chrome-header-rule" x1="56" y1="58" x2="1224" y2="58" stroke="#0F4761" stroke-width="1.5" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="chrome-footer-rule" x1="56" y1="668" x2="1224" y2="668" stroke="#0F4761" stroke-width="1.5" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="chrome-title-accent" x="56" y="138" width="72" height="4" fill="#BF9000" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="header-project-slot" data-pptx-placeholder="body" data-pptx-idx="10" data-pptx-bounds="56 22 820 30">
+    <text id="header-project-carrier" data-pptx-carrier="true" x="56" y="44" fill="#6B7280" font-size="15" font-style="italic">{{PROJECT_TITLE}}</text>
+  </g>
+  <g id="header-year-slot" data-pptx-placeholder="body" data-pptx-idx="11" data-pptx-bounds="1004 22 220 30">
+    <text id="header-year-carrier" data-pptx-carrier="true" x="1224" y="44" fill="#6B7280" font-size="15" font-style="italic" text-anchor="end">{{ACADEMIC_YEAR}}</text>
+  </g>
+  <g id="page-title-slot" data-pptx-placeholder="title" data-pptx-bounds="56 72 1168 60">
+    <text id="page-title-carrier" data-pptx-carrier="true" x="56" y="116" fill="#0F4761" font-family="Cambria, Georgia, serif" font-size="32" font-weight="bold">{{PAGE_TITLE}}</text>
+  </g>
+  <g id="content-caption-slot" data-pptx-placeholder="body" data-pptx-idx="3" data-pptx-bounds="56 152 1168 36">
+    <text id="content-caption-carrier" data-pptx-carrier="true" x="56" y="178" fill="#1F2937" font-size="16" font-weight="bold">{{CAPTION}}</text>
+  </g>
+  <g id="content-table-slot" data-pptx-placeholder="object" data-pptx-idx="2" data-pptx-bounds="56 196 1168 456">
+    <text id="content-table-carrier" data-pptx-carrier="true" x="72" y="230" fill="#6B7280" font-size="18">{{CONTENT_AREA}}</text>
+  </g>
+  <g id="footer-dept-slot" data-pptx-placeholder="body" data-pptx-idx="12" data-pptx-bounds="56 676 820 30">
+    <text id="footer-dept-carrier" data-pptx-carrier="true" x="56" y="697" fill="#6B7280" font-size="14">{{DEPARTMENT}}</text>
+  </g>
+  <g id="footer-page-slot" data-pptx-placeholder="body" data-pptx-idx="13" data-pptx-bounds="1104 676 120 30">
+    <text id="footer-page-carrier" data-pptx-carrier="true" x="1224" y="697" fill="#0F4761" font-size="14" font-weight="bold" text-anchor="end">{{PAGE_NUM}}</text>
+  </g>
+</svg>

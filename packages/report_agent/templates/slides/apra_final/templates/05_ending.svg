@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720" font-family="Calibri, Arial, sans-serif"
+  data-pptx-master="apra_final_master" data-pptx-master-name="APRA Final"
+  data-pptx-layout="ending" data-pptx-layout-name="APRA Thank You">
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="master-header-band" x="0" y="0" width="1280" height="62" fill="#002060"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="ending-band" x="0" y="240" width="1280" height="180" fill="#002060" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="ending-title-slot" data-pptx-placeholder="title" data-pptx-bounds="140 250 1000 120">
+    <text id="ending-title-carrier" data-pptx-carrier="true" x="640" y="336" fill="#FFFFFF" font-family="Bahnschrift, Arial, sans-serif" font-size="72" font-weight="bold" text-anchor="middle">{{THANK_YOU}}</text>
+  </g>
+  <g id="ending-subtitle-slot" data-pptx-placeholder="subtitle" data-pptx-idx="1" data-pptx-bounds="140 440 1000 50">
+    <text id="ending-subtitle-carrier" data-pptx-carrier="true" x="640" y="476" fill="#00589A" font-family="Bahnschrift, Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="middle">{{ENDING_SUBTITLE}}</text>
+  </g>
+  <g id="ending-team-slot" data-pptx-placeholder="body" data-pptx-idx="2" data-pptx-bounds="140 500 1000 150">
+    <text id="ending-team-carrier" data-pptx-carrier="true" x="640" y="536" fill="#002060" font-size="18" text-anchor="middle">{{CONTACT_INFO}}</text>
+  </g>
+  <g id="header-dept-slot" data-pptx-placeholder="body" data-pptx-idx="12" data-pptx-bounds="24 6 1232 50">
+    <text id="header-dept-carrier" data-pptx-carrier="true" x="640" y="44" fill="#FFFFFF" font-family="Bahnschrift, Arial, sans-serif" font-size="34" font-weight="bold" text-anchor="middle">{{DEPARTMENT}}</text>
+  </g>
+</svg>

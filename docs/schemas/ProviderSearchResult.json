@@ -1,0 +1,257 @@
+{
+  "$defs": {
+    "CandidatePaper": {
+      "additionalProperties": false,
+      "description": "One scholarly search hit. A candidate is NOT accepted as relevant or good (spec 33.1).",
+      "properties": {
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "provider_id": {
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "authors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Authors",
+          "type": "array"
+        },
+        "publication_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publication Year"
+        },
+        "publication_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publication Date"
+        },
+        "venue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Venue"
+        },
+        "doi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doi"
+        },
+        "abstract": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Abstract"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Keywords",
+          "type": "array"
+        },
+        "work_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Work Type"
+        },
+        "citation_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Citation Count"
+        },
+        "is_open_access": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Open Access"
+        },
+        "pdf_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pdf Url"
+        },
+        "landing_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Landing Url"
+        },
+        "license": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License"
+        },
+        "query": {
+          "title": "Query",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "full_text_state": {
+          "$ref": "#/$defs/FullTextState",
+          "default": "metadata_only"
+        }
+      },
+      "required": [
+        "provider",
+        "provider_id",
+        "title",
+        "query"
+      ],
+      "title": "CandidatePaper",
+      "type": "object"
+    },
+    "FullTextState": {
+      "description": "Retrieval Agent full-text state for one work (spec 38.4).",
+      "enum": [
+        "downloaded",
+        "open_access_link",
+        "abstract_only",
+        "metadata_only",
+        "unavailable",
+        "rejected"
+      ],
+      "title": "FullTextState",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One provider query, recorded even when it fails or finds nothing (spec 38.4).",
+  "properties": {
+    "provider": {
+      "title": "Provider",
+      "type": "string"
+    },
+    "query": {
+      "title": "Query",
+      "type": "string"
+    },
+    "status": {
+      "title": "Status",
+      "type": "string"
+    },
+    "result_count": {
+      "default": 0,
+      "title": "Result Count",
+      "type": "integer"
+    },
+    "exhausted": {
+      "default": true,
+      "title": "Exhausted",
+      "type": "boolean"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error"
+    },
+    "candidates": {
+      "items": {
+        "$ref": "#/$defs/CandidatePaper"
+      },
+      "title": "Candidates",
+      "type": "array"
+    },
+    "searched_at": {
+      "title": "Searched At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "provider",
+    "query",
+    "status"
+  ],
+  "title": "ProviderSearchResult",
+  "type": "object"
+}

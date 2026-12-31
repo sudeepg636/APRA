@@ -1,0 +1,51 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "dedup_key": {
+      "title": "Dedup Key",
+      "type": "string"
+    },
+    "include": {
+      "title": "Include",
+      "type": "boolean"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Score"
+    },
+    "reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+    },
+    "criteria": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Criteria",
+      "type": "array"
+    },
+    "reviewer": {
+      "default": "auto",
+      "title": "Reviewer",
+      "type": "string"
+    }
+  },
+  "required": [
+    "dedup_key",
+    "include",
+    "reasons"
+  ],
+  "title": "ScreeningDecision",
+  "type": "object"
+}

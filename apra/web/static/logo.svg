@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">APRA: an agent network (the A) inside citation brackets</title>
+  <rect width="64" height="64" rx="15" fill="#1f2a30"/>
+  <g fill="none" stroke="#f4f1ea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 13h-5v38h5M48 13h5v38h-5"/>
+    <path d="M32 18L22 47M32 18l10 29"/>
+    <path d="M25.6 37h12.8" stroke-width="3"/>
+  </g>
+  <circle cx="32" cy="17" r="5" fill="#2fb3a3"/>
+  <circle cx="25.6" cy="37" r="3.2" fill="#f4f1ea"/>
+  <circle cx="38.4" cy="37" r="3.2" fill="#f4f1ea"/>
+</svg>

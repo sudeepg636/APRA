@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720" font-family="Calibri, Arial, sans-serif"
+  data-pptx-master="apra_final_master" data-pptx-master-name="APRA Final"
+  data-pptx-layout="chapter" data-pptx-layout-name="APRA Chapter Divider">
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="master-header-band" x="0" y="0" width="1280" height="62" fill="#002060"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="chapter-band" x="0" y="250" width="1280" height="200" fill="#002060" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="chapter-num-slot" data-pptx-placeholder="body" data-pptx-idx="1" data-pptx-bounds="40 150 1200 90">
+    <text id="chapter-num-carrier" data-pptx-carrier="true" x="640" y="220" fill="#7F7F7F" font-family="Times New Roman, Georgia, serif" font-size="56" font-weight="bold" text-anchor="middle">{{CHAPTER_NUM}}</text>
+  </g>
+  <g id="chapter-title-slot" data-pptx-placeholder="title" data-pptx-bounds="40 300 1200 100">
+    <text id="chapter-title-carrier" data-pptx-carrier="true" x="640" y="366" fill="#FFFFFF" font-family="Bahnschrift, Arial, sans-serif" font-size="48" font-weight="bold" text-anchor="middle">{{CHAPTER_TITLE}}</text>
+  </g>
+  <g id="chapter-desc-slot" data-pptx-placeholder="body" data-pptx-idx="2" data-pptx-bounds="140 472 1000 200">
+    <text id="chapter-desc-carrier" data-pptx-carrier="true" x="640" y="506" fill="#1F2937" font-size="20" text-anchor="middle">{{CHAPTER_DESC}}</text>
+  </g>
+  <g id="header-dept-slot" data-pptx-placeholder="body" data-pptx-idx="12" data-pptx-bounds="24 6 1232 50">
+    <text id="header-dept-carrier" data-pptx-carrier="true" x="640" y="44" fill="#FFFFFF" font-family="Bahnschrift, Arial, sans-serif" font-size="34" font-weight="bold" text-anchor="middle">{{DEPARTMENT}}</text>
+  </g>
+</svg>

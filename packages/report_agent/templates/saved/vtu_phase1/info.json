@@ -1,0 +1,35 @@
+{
+  "name": "vtu_phase1",
+  "source_file": "PROJECT_PHASE_1.docx",
+  "sha256": "495fa944bd3186febfa420d87c9ea445ac1c50d9fc0c9132a8079de3cbf66dc9",
+  "created": "2026-12-06T17:03:58",
+  "base": "vtu_mini_project",
+  "chapters": [
+    "INTRODUCTION",
+    "ANALYSIS AND SYSTEM REQUIREMENT",
+    "SYSTEM DESIGN AND MODELLING",
+    "IMPLEMENTATION",
+    "TESTING & RESULT",
+    "CONCLUSION",
+    "SDG"
+  ],
+  "outline": {},
+  "detected": [
+    "page size and margins",
+    "page border",
+    "body text style",
+    "cover logos: university, college",
+    "cover colours",
+    "front matter: cover, certificate, declaration, acknowledgement, abstract, toc, list_of_figures, list_of_tables",
+    "index table (CHAPTER NO. | DESCRIPTION | PAGE NO.)",
+    "footer"
+  ],
+  "notes": [
+    "no 'CHAPTER ...' headings found: chapter list kept from the base preset"
+  ],
+  "logos": [
+    "college",
+    "college_full",
+    "university"
+  ]
+}

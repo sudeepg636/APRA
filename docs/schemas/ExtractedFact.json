@@ -1,0 +1,108 @@
+{
+  "$defs": {
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "page": {
+          "title": "Page",
+          "type": "integer"
+        },
+        "chunk": {
+          "title": "Chunk",
+          "type": "integer"
+        },
+        "quote": {
+          "default": "",
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "page",
+        "chunk"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One quote-verified fact in a paper dossier (output of extraction + build_dossier).",
+  "properties": {
+    "category": {
+      "title": "Category",
+      "type": "string"
+    },
+    "fact": {
+      "title": "Fact",
+      "type": "string"
+    },
+    "quote": {
+      "default": "",
+      "title": "Quote",
+      "type": "string"
+    },
+    "scope": {
+      "default": "unclear",
+      "title": "Scope",
+      "type": "string"
+    },
+    "evidence_status": {
+      "default": "unclear",
+      "title": "Evidence Status",
+      "type": "string"
+    },
+    "verification": {
+      "default": "",
+      "title": "Verification",
+      "type": "string"
+    },
+    "ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Ids",
+      "type": "array"
+    },
+    "supporting_quotes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Supporting Quotes",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "page": {
+      "title": "Page",
+      "type": "integer"
+    },
+    "chunk": {
+      "title": "Chunk",
+      "type": "integer"
+    },
+    "filename": {
+      "title": "Filename",
+      "type": "string"
+    }
+  },
+  "required": [
+    "category",
+    "fact",
+    "ids",
+    "page",
+    "chunk",
+    "filename"
+  ],
+  "title": "ExtractedFact",
+  "type": "object"
+}

@@ -1,0 +1,288 @@
+{
+  "$defs": {
+    "AgentName": {
+      "enum": [
+        "coordinator",
+        "retrieval",
+        "orchestrator",
+        "citation",
+        "report"
+      ],
+      "title": "AgentName",
+      "type": "string"
+    },
+    "ArtifactRef": {
+      "additionalProperties": false,
+      "description": "A pointer to stored output, never the output itself (spec 38.3).",
+      "properties": {
+        "artifact_id": {
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "artifact_type": {
+          "title": "Artifact Type",
+          "type": "string"
+        },
+        "uri": {
+          "title": "Uri",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "size_bytes": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size Bytes"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "artifact_type",
+        "uri"
+      ],
+      "title": "ArtifactRef",
+      "type": "object"
+    },
+    "CheckStatus": {
+      "enum": [
+        "passed",
+        "failed",
+        "not_run"
+      ],
+      "title": "CheckStatus",
+      "type": "string"
+    },
+    "ModelProfile": {
+      "additionalProperties": false,
+      "description": "Which model ran a task, with every setting that changes its output (spec 38.3, 39.4).",
+      "properties": {
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "reasoning": {
+          "title": "Reasoning",
+          "type": "boolean"
+        },
+        "context_tokens": {
+          "title": "Context Tokens",
+          "type": "integer"
+        },
+        "hardware_profile": {
+          "title": "Hardware Profile",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "model",
+        "reasoning",
+        "context_tokens",
+        "hardware_profile"
+      ],
+      "title": "ModelProfile",
+      "type": "object"
+    },
+    "QualityMode": {
+      "enum": [
+        "FAST",
+        "DEEP"
+      ],
+      "title": "QualityMode",
+      "type": "string"
+    },
+    "TaskStatus": {
+      "enum": [
+        "queued",
+        "running",
+        "completed",
+        "partial",
+        "failed",
+        "blocked",
+        "needs_human_review"
+      ],
+      "title": "TaskStatus",
+      "type": "string"
+    },
+    "ValidationCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/CheckStatus"
+        },
+        "details": {
+          "default": "",
+          "title": "Details",
+          "type": "string"
+        },
+        "mandatory": {
+          "default": true,
+          "title": "Mandatory",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "status"
+      ],
+      "title": "ValidationCheck",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Returned by every agent task and significant subroutine (spec 38.3).",
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "agent_name": {
+      "$ref": "#/$defs/AgentName"
+    },
+    "subroutine_name": {
+      "title": "Subroutine Name",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/TaskStatus"
+    },
+    "artifacts": {
+      "items": {
+        "$ref": "#/$defs/ArtifactRef"
+      },
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "metrics": {
+      "additionalProperties": true,
+      "title": "Metrics",
+      "type": "object"
+    },
+    "validation_results": {
+      "items": {
+        "$ref": "#/$defs/ValidationCheck"
+      },
+      "title": "Validation Results",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "errors": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Errors",
+      "type": "array"
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error Code"
+    },
+    "retryable": {
+      "default": false,
+      "title": "Retryable",
+      "type": "boolean"
+    },
+    "retry_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Retry Count",
+      "type": "integer"
+    },
+    "model_profile": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModelProfile"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "quality_mode": {
+      "$ref": "#/$defs/QualityMode",
+      "default": "DEEP"
+    },
+    "reasoning_mode": {
+      "default": false,
+      "title": "Reasoning Mode",
+      "type": "boolean"
+    },
+    "versions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Versions",
+      "type": "object"
+    },
+    "completion_evidence": {
+      "additionalProperties": true,
+      "title": "Completion Evidence",
+      "type": "object"
+    },
+    "started_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Started At"
+    },
+    "finished_at": {
+      "title": "Finished At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "agent_name",
+    "subroutine_name",
+    "status"
+  ],
+  "title": "TaskResult",
+  "type": "object"
+}

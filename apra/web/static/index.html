@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neu-light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APRA</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<script>{ const t = new URLSearchParams(location.search).get("theme");   // ?theme=glass-dark picks one
+  if (t) localStorage.setItem("apra-theme", t);
+  document.documentElement.dataset.theme = localStorage.getItem("apra-theme") || "neu-light"; }</script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="app">
+  <nav class="rail" aria-label="Pages">
+    <div class="brand" title="Agentic Personal Research Assistant">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 13h-5v38h5M48 13h5v38h-5"/><path d="M32 18L22 47M32 18l10 29"/><path d="M25.6 37h12.8" stroke-width="3"/></g>
+        <circle class="node" cx="32" cy="17" r="5"/><circle cx="25.6" cy="37" r="3.2" fill="currentColor"/><circle cx="38.4" cy="37" r="3.2" fill="currentColor"/></svg>
+      <span>APRA</span></div>
+    <a href="#/chat" data-page="chat">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Chat</span></a>
+    <a href="#/report" data-page="report">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v6M6 3v18h6"/><path d="M14 3v4h4M9 9h4M9 13h3"/><path d="M14.5 20.5l.6-2.6 4.6-4.6 2 2-4.6 4.6z"/></svg><span>Report Studio</span></a>
+    <a href="#/papers" data-page="papers">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><span>Papers</span></a>
+    <a href="#/memory" data-page="memory">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18l-5-4-5 4z"/></svg><span>Memory</span></a>
+    <a href="#/health" data-page="health">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span>Health</span></a>
+    <a href="#/settings" data-page="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Settings</span></a>
+  </nav>
+
+  <!-- Chat -->
+  <section class="page" id="page-chat" aria-label="Chat">
+    <aside class="sessions surface" id="sessions" aria-label="Conversations">
+      <button class="btn primary wide" id="new-session">New conversation</button>
+      <h2 class="side-title">Earlier conversations</h2>
+      <ul id="session-list"></ul>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <div class="talk">
+      <header class="talk-head">
+        <button class="btn icon only-narrow" id="open-sessions" aria-label="Show conversations" aria-controls="sessions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+        <h1 id="session-title">New conversation</h1>
+        <button class="btn icon" id="rename-session" aria-label="Rename this conversation" title="Rename" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></button>
+        <label class="mode">Answer from
+          <select id="mode">
+            <option value="auto">APRA decides</option>
+            <option value="research">my papers</option>
+            <option value="chat">general knowledge</option>
+          </select>
+        </label>
+      </header>
+
+      <div class="messages" id="messages" aria-live="polite">
+        <div class="empty" id="empty">
+          <p class="empty-lead">Ask about your papers, request a report, or just talk.</p>
+          <div class="starters">
+            <button class="chip">List my papers</button>
+            <button class="chip">Summarize the RAG paper</button>
+            <button class="chip">Give project ideas in cyber security</button>
+            <button class="chip">help</button>
+          </div>
+        </div>
+      </div>
+
+      <form class="composer surface inset" id="composer">
+        <div class="attached" id="attached" hidden></div>
+        <label for="input" class="visually-hidden">Message</label>
+        <textarea id="input" rows="1" placeholder="Message APRA" autocomplete="off"></textarea>
+        <div class="composer-bar">
+          <button type="button" class="icon-btn" id="attach" aria-label="Attach PDFs" title="Attach PDFs">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7-7L13 4.5a3.3 3.3 0 0 1 4.7 4.7l-7.8 7.8a1.7 1.7 0 0 1-2.4-2.4l7.1-7.1"/></svg></button>
+          <input type="file" id="attach-file" accept="application/pdf,.pdf" multiple hidden>
+          <div class="tools-wrap">
+            <button type="button" class="icon-btn" id="tools" aria-expanded="false" aria-controls="tools-menu"
+                    aria-label="Deep research and reasoning" title="Deep research and reasoning">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+            <div class="tools-menu surface" id="tools-menu" role="group" aria-label="Answer settings" hidden>
+              <label class="switch-row">
+                <span><b>Deep research</b><small>Reads more passages from each paper. Slower and more thorough. Off is Fast.</small></span>
+                <input type="checkbox" role="switch" id="deep"><span class="switch" aria-hidden="true"></span></label>
+              <label class="switch-row">
+                <span><b>Reasoning</b><small>The research agents think step by step before writing. Slower. General chat keeps it off.</small></span>
+                <input type="checkbox" role="switch" id="reasoning"><span class="switch" aria-hidden="true"></span></label>
+            </div>
+          </div>
+          <span class="pills" id="pills" aria-live="polite"></span>
+          <button type="button" class="btn primary send stop" id="stop" aria-label="Stop generating" title="Stop generating" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg></button>
+          <button class="btn primary send" id="send" aria-label="Send">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Report Studio: every report on the left; on the right a new report's setup or one report and its edit chat -->
+  <section class="page studio" id="page-report" aria-label="Report Studio" hidden>
+    <aside class="studio-list surface" aria-label="Your reports">
+      <button class="btn primary wide" id="rs-new">New report</button>
+      <div class="side-head"><h2 class="side-title">Your reports</h2>
+        <label class="filter"><span class="visually-hidden">Show</span>
+          <select id="report-kind">
+            <option value="">All</option>
+            <option value="doc">Reports</option>
+            <option value="Analysis">Analyses</option>
+            <option value="Note">Saved answers</option>
+          </select></label></div>
+      <ul id="report-list"><li class="muted">Loading…</li></ul>
+    </aside>
+
+    <div class="sheet studio-main">
+      <div class="rs-stopbar" id="rm-stop" hidden><span class="muted">APRA is working…</span>
+        <button type="button" class="btn">Stop</button></div>
+      <div id="rs-setup">
+        <header class="sheet-head"><h1>New report</h1></header>
+        <p class="muted lead">Set it up one question at a time. Nothing starts until you press Generate.</p>
+        <ol class="rm-progress" id="rm-progress" aria-label="Steps"></ol>
+        <form class="rm-step surface" id="rm-form" novalidate>
+          <div id="rm-body"></div>
+          <p class="status" id="rm-status" role="status"></p>
+          <div class="rm-nav"><button type="button" class="btn" id="rm-back">Back</button>
+            <button class="btn primary" id="rm-next">Next</button></div>
+        </form>
+        <div id="rm-run" class="rm-run" aria-live="polite"></div>
+        <div class="rm-nav" id="rm-after" hidden><button type="button" class="btn" id="rm-edit">Change the settings</button>
+          <button type="button" class="btn primary" id="rm-new">Start over</button></div>
+      </div>
+
+      <div id="rs-view" hidden>
+        <header class="sheet-head"><div class="rv-head"><h1 id="rv-title"></h1><p class="muted" id="rv-meta"></p></div></header>
+        <div class="actions rv-files" id="rv-files"></div>
+        <div class="rv-checks" id="rv-checks"></div>
+        <div class="rv-grid">
+          <section class="rv-chat surface" aria-labelledby="rv-chat-title">
+            <h2 id="rv-chat-title">Change this report</h2>
+            <p class="muted" id="rv-noedit" hidden>Saved answers and analyses cannot be changed here. Read them or open
+              the file.</p>
+            <div class="rv-log" id="rv-log" aria-live="polite"></div>
+            <form class="rv-compose" id="rv-form">
+              <label for="rv-input" class="visually-hidden">The change to make</label>
+              <textarea id="rv-input" rows="2" placeholder="Describe a change, for example: change the caption of Figure 3.1 to Packet capture flow"></textarea>
+              <button class="btn primary" id="rv-send">Send</button>
+            </form>
+            <div class="rv-examples" id="rv-examples" aria-label="Examples (fills the box)">
+              <button type="button" class="chip">Change the caption of Figure 1.1 to </button>
+              <button type="button" class="chip">Add a flowchart of the main process to System Design</button>
+              <button type="button" class="chip">Rewrite the Motivation section to be shorter</button>
+              <button type="button" class="chip">Change the student name from Old Name to New Name</button>
+              <button type="button" class="chip">Undo</button>
+            </div>
+          </section>
+          <aside class="rv-contents surface" id="rv-contents" aria-label="What is in the report">
+            <h2>Text sizes</h2>
+            <form class="rv-fonts" id="rv-fonts"><div id="rv-font-rows"></div>
+              <button class="btn" id="rv-font-apply">Apply sizes</button></form>
+            <h2>Sections</h2><ol class="rv-sections" id="rv-sections"></ol>
+            <h2>Figures and tables</h2><ul class="rv-items" id="rv-items"></ul>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Papers -->
+  <section class="page sheet" id="page-papers" aria-label="Papers" hidden>
+    <header class="sheet-head">
+      <h1>Papers</h1>
+      <div class="actions">
+        <label class="btn" for="upload">Add PDFs</label>
+        <input type="file" id="upload" accept="application/pdf,.pdf" multiple class="visually-hidden">
+        <button class="btn primary" id="ingest">Index new papers</button>
+      </div>
+    </header>
+    <p class="status" id="papers-status" role="status"></p>
+    <form class="search surface inset" id="search" role="search">
+      <label for="q" class="visually-hidden">Search your papers</label>
+      <input id="q" type="search" placeholder="Search inside your papers" autocomplete="off">
+      <button class="btn">Search</button>
+    </form>
+    <div id="hits" class="hits"></div>
+    <ul class="rows" id="paper-list"><li class="muted">Loading…</li></ul>
+  </section>
+
+  <!-- Memory -->
+  <section class="page sheet" id="page-memory" aria-label="Memory" hidden>
+    <header class="sheet-head"><h1>Memory</h1></header>
+    <p class="muted lead">What APRA remembers about you and your work. Chat uses it to answer; you can change or
+      remove anything here.</p>
+    <form class="search surface inset" id="remember">
+      <label for="remember-text" class="visually-hidden">Something to remember</label>
+      <input id="remember-text" placeholder="Tell APRA something to remember, for example: my guide is Dr. Meena R"
+             autocomplete="off">
+      <button class="btn primary">Remember</button>
+    </form>
+    <p class="status" id="memory-status" role="status"></p>
+    <div id="memory-groups"><p class="muted">Loading…</p></div>
+  </section>
+
+  <!-- Health -->
+  <section class="page sheet" id="page-health" aria-label="Health" hidden>
+    <header class="sheet-head"><h1>Health</h1><button class="btn" id="recheck">Check again</button></header>
+    <p class="muted lead">What APRA needs to work, checked now. Required parts first; the rest add features.</p>
+    <ul class="health surface" id="health"><li class="muted">Checking…</li></ul>
+  </section>
+
+  <!-- Settings -->
+  <section class="page" id="page-settings" aria-label="Settings" hidden>
+    <div class="settings">
+      <h1>Settings</h1>
+      <h2>Models</h2>
+      <p class="muted lead">Which Ollama model does each job. Only installed models that can do the job are offered.
+        Changes apply to the next message and are remembered.</p>
+      <ul class="rows" id="model-roles"><li class="muted">Asking Ollama…</li></ul>
+      <p class="status" id="models-status" role="status"></p>
+      <details class="installed"><summary>Installed models</summary><ul class="rows" id="model-list"></ul></details>
+
+      <h2>Answers</h2>
+      <div class="surface answer-settings">
+        <label class="switch-row">
+          <span><b>Deep research</b><small>Reads more passages from each paper. Slower and more thorough. Off is Fast.</small></span>
+          <input type="checkbox" role="switch" id="set-deep"><span class="switch" aria-hidden="true"></span></label>
+        <label class="switch-row">
+          <span><b>Reasoning</b><small>The research agents think step by step before writing. Needs a model with thinking support.</small></span>
+          <input type="checkbox" role="switch" id="set-reasoning"><span class="switch" aria-hidden="true"></span></label>
+      </div>
+
+      <h2>Theme</h2>
+      <div class="themes" id="themes" role="radiogroup" aria-label="Theme"></div>
+    </div>
+  </section>
+</div>
+<div class="reader-wrap" id="reader" hidden>
+  <article class="reader surface" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+    <header><h2 id="reader-title"></h2><a class="btn" id="reader-download">Download</a>
+      <button class="btn icon" id="reader-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="answer reader-body" id="reader-body"></div>
+  </article>
+</div>
+<script src="/report_mode.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

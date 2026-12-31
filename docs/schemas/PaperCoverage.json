@@ -1,0 +1,84 @@
+{
+  "properties": {
+    "filename": {
+      "title": "Filename",
+      "type": "string"
+    },
+    "quality_mode": {
+      "title": "Quality Mode",
+      "type": "string"
+    },
+    "indexed_chunks": {
+      "title": "Indexed Chunks",
+      "type": "integer"
+    },
+    "selected_chunks": {
+      "title": "Selected Chunks",
+      "type": "integer"
+    },
+    "processed_chunks": {
+      "title": "Processed Chunks",
+      "type": "integer"
+    },
+    "failed_chunks": {
+      "title": "Failed Chunks",
+      "type": "integer"
+    },
+    "chunks_with_evidence": {
+      "title": "Chunks With Evidence",
+      "type": "integer"
+    },
+    "facts_retained": {
+      "title": "Facts Retained",
+      "type": "integer"
+    },
+    "chunks_retained_in_dossier": {
+      "title": "Chunks Retained In Dossier",
+      "type": "integer"
+    },
+    "sources_cited_in_report": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sources Cited In Report"
+    },
+    "page_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Page Count"
+    },
+    "low_text_pages": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Low Text Pages",
+      "type": "array"
+    }
+  },
+  "required": [
+    "filename",
+    "quality_mode",
+    "indexed_chunks",
+    "selected_chunks",
+    "processed_chunks",
+    "failed_chunks",
+    "chunks_with_evidence",
+    "facts_retained",
+    "chunks_retained_in_dossier"
+  ],
+  "title": "PaperCoverage",
+  "type": "object"
+}

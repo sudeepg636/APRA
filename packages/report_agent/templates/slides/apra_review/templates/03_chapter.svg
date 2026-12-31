@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="1280" height="720" viewBox="0 0 1280 720" font-family="Calibri, Arial, sans-serif"
+  data-pptx-master="apra_review_master" data-pptx-master-name="APRA Review"
+  data-pptx-layout="chapter" data-pptx-layout-name="APRA Chapter Divider">
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="chapter-background" x="0" y="0" width="1280" height="720" fill="#0F4761" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="chapter-gold-rule" x="96" y="396" width="140" height="6" fill="#BF9000" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="chapter-num-slot" data-pptx-placeholder="body" data-pptx-idx="1" data-pptx-bounds="96 96 400 200">
+    <text id="chapter-num-carrier" data-pptx-carrier="true" x="96" y="246" fill="#BF9000" font-family="Cambria, Georgia, serif" font-size="128" font-weight="bold">{{CHAPTER_NUM}}</text>
+  </g>
+  <g id="chapter-title-slot" data-pptx-placeholder="title" data-pptx-bounds="96 300 1088 90">
+    <text id="chapter-title-carrier" data-pptx-carrier="true" x="96" y="362" fill="#FFFFFF" font-family="Cambria, Georgia, serif" font-size="46" font-weight="bold">{{CHAPTER_TITLE}}</text>
+  </g>
+  <g id="chapter-desc-slot" data-pptx-placeholder="body" data-pptx-idx="2" data-pptx-bounds="96 424 1088 200">
+    <text id="chapter-desc-carrier" data-pptx-carrier="true" x="96" y="460" fill="#D6E2EC" font-size="20">{{CHAPTER_DESC}}</text>
+  </g>
+</svg>

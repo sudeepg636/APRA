@@ -1,0 +1,49 @@
+{
+  "description": "One registered passage, exactly as stored in the source registry.",
+  "properties": {
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    },
+    "canonical_id": {
+      "title": "Canonical Id",
+      "type": "string"
+    },
+    "document_id": {
+      "title": "Document Id",
+      "type": "string"
+    },
+    "filename": {
+      "title": "Filename",
+      "type": "string"
+    },
+    "page_number": {
+      "title": "Page Number",
+      "type": "integer"
+    },
+    "chunk_index": {
+      "title": "Chunk Index",
+      "type": "integer"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "content_hash": {
+      "title": "Content Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_id",
+    "canonical_id",
+    "document_id",
+    "filename",
+    "page_number",
+    "chunk_index",
+    "text",
+    "content_hash"
+  ],
+  "title": "SourceRecord",
+  "type": "object"
+}

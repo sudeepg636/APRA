@@ -1,0 +1,176 @@
+{
+  "$defs": {
+    "CheckStatus": {
+      "enum": [
+        "passed",
+        "failed",
+        "not_run"
+      ],
+      "title": "CheckStatus",
+      "type": "string"
+    },
+    "QualityGates": {
+      "additionalProperties": false,
+      "description": "Each gate is separate. Finishing execution is not the same as passing (spec 38.7).",
+      "properties": {
+        "execution_completed": {
+          "$ref": "#/$defs/CheckStatus",
+          "default": "not_run"
+        },
+        "artifact_complete": {
+          "$ref": "#/$defs/CheckStatus",
+          "default": "not_run"
+        },
+        "content_quality_passed": {
+          "$ref": "#/$defs/CheckStatus",
+          "default": "not_run"
+        },
+        "provenance_passed": {
+          "$ref": "#/$defs/CheckStatus",
+          "default": "not_run"
+        },
+        "document_structure_passed": {
+          "$ref": "#/$defs/CheckStatus",
+          "default": "not_run"
+        },
+        "visual_qa_passed": {
+          "$ref": "#/$defs/CheckStatus",
+          "default": "not_run"
+        },
+        "human_approval": {
+          "$ref": "#/$defs/CheckStatus",
+          "default": "not_run"
+        }
+      },
+      "title": "QualityGates",
+      "type": "object"
+    },
+    "ReportSection": {
+      "additionalProperties": false,
+      "properties": {
+        "heading": {
+          "title": "Heading",
+          "type": "string"
+        },
+        "body_markdown": {
+          "default": "",
+          "title": "Body Markdown",
+          "type": "string"
+        },
+        "claim_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "heading"
+      ],
+      "title": "ReportSection",
+      "type": "object"
+    },
+    "TaskType": {
+      "description": "What the user asked for (spec 10).",
+      "enum": [
+        "single_paper_summary",
+        "multi_paper_comparison",
+        "literature_review",
+        "research_gap_analysis",
+        "experiment_plan",
+        "topic_discovery",
+        "question_answering"
+      ],
+      "title": "TaskType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "report_id": {
+      "title": "Report Id",
+      "type": "string"
+    },
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "project_id": {
+      "default": "default",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "report_type": {
+      "$ref": "#/$defs/TaskType"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/ReportSection"
+      },
+      "title": "Sections",
+      "type": "array"
+    },
+    "source_ids_used": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Source Ids Used",
+      "type": "array"
+    },
+    "verification_summary": {
+      "additionalProperties": true,
+      "title": "Verification Summary",
+      "type": "object"
+    },
+    "coverage_summary": {
+      "additionalProperties": true,
+      "title": "Coverage Summary",
+      "type": "object"
+    },
+    "gates": {
+      "$ref": "#/$defs/QualityGates"
+    },
+    "is_draft": {
+      "default": true,
+      "title": "Is Draft",
+      "type": "boolean"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "output_paths": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Output Paths",
+      "type": "array"
+    }
+  },
+  "required": [
+    "request_id",
+    "report_type",
+    "title"
+  ],
+  "title": "ResearchReport",
+  "type": "object"
+}

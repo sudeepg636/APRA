@@ -1,0 +1,72 @@
+{
+  "additionalProperties": false,
+  "description": "A statement APRA learned from the sources (spec 7.4).",
+  "properties": {
+    "finding_id": {
+      "title": "Finding Id",
+      "type": "string"
+    },
+    "project_id": {
+      "default": "default",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "topic": {
+      "default": "",
+      "title": "Topic",
+      "type": "string"
+    },
+    "finding_type": {
+      "title": "Finding Type",
+      "type": "string"
+    },
+    "statement": {
+      "title": "Statement",
+      "type": "string"
+    },
+    "source_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Source Ids",
+      "type": "array"
+    },
+    "filenames": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Filenames",
+      "type": "array"
+    },
+    "reported_or_inferred": {
+      "default": "reported",
+      "title": "Reported Or Inferred",
+      "type": "string"
+    },
+    "evidence_status": {
+      "default": "unclear",
+      "title": "Evidence Status",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "verification_status": {
+      "default": "unverified",
+      "title": "Verification Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "finding_id",
+    "finding_type",
+    "statement",
+    "source_ids"
+  ],
+  "title": "ResearchFinding",
+  "type": "object"
+}

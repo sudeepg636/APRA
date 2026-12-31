@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="1280" height="720" viewBox="0 0 1280 720" font-family="Calibri, Arial, sans-serif"
+  data-pptx-master="apra_review_master" data-pptx-master-name="APRA Review"
+  data-pptx-layout="toc" data-pptx-layout-name="APRA Agenda">
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="toc-side-panel" x="0" y="0" width="400" height="720" fill="#0F4761" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="toc-gold-rule" x="56" y="300" width="96" height="5" fill="#BF9000" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="toc-title-slot" data-pptx-placeholder="title" data-pptx-bounds="56 200 300 90">
+    <text id="toc-title-carrier" data-pptx-carrier="true" x="56" y="268" fill="#FFFFFF" font-family="Cambria, Georgia, serif" font-size="48" font-weight="bold">{{PAGE_TITLE}}</text>
+  </g>
+  <g id="toc-list-slot" data-pptx-placeholder="body" data-pptx-idx="1" data-pptx-bounds="456 72 768 576">
+    <text id="toc-list-carrier" data-pptx-carrier="true" x="456" y="120" fill="#1F2937" font-size="22">{{TOC_ITEM_1_TITLE}}</text>
+  </g>
+  <g id="toc-page-slot" data-pptx-placeholder="body" data-pptx-idx="13" data-pptx-bounds="1104 676 120 30">
+    <text id="toc-page-carrier" data-pptx-carrier="true" x="1224" y="697" fill="#0F4761" font-size="14" font-weight="bold" text-anchor="end">{{PAGE_NUM}}</text>
+  </g>
+</svg>

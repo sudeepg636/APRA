@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Local settings / secrets
+.env
+
+# Runtime data (back these up separately - see README "Backup")
+data/
+logs/
+backups/
+outputs/
+research_library/papers/
+research_library/audits/
+workspace/
+
+# Report agent generated output
+packages/report_agent/out/
+packages/report_agent/jobs/*/out/
+
+# OS / editor
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Stage G: the user's discovery history and library catalogue (personal data, like the papers)
+research_library/discovery/
+research_library/catalog.json
+research_library/downloaded_papers_manifest.json
+research_library/collections/
+data/user_documents/
+
+# Personal files - never commit (see report_profile.example.json)
+report_profile.json
+research_library/manifests/
+research_library/reference_metadata.json
+test.txt
+
+# Your own report/slide templates and logos (not shipped)
+packages/report_agent/templates/*.docx
+packages/report_agent/templates/saved/*/source.*
+packages/report_agent/templates/saved/*/logos/
+packages/report_agent/templates/slides/*/exports/
+packages/report_agent/assets/logos/
+packages/report_agent/jobs/

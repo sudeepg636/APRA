@@ -1,0 +1,326 @@
+{
+  "name": "apra_phase1",
+  "_source": "Measured from the user's final APRA Major Project Phase-I report ('APRA (1)_merged (1).pdf', 73 pages) on 2026-12-07; front matter as vtu_phase1",
+  "page": {
+    "size": "A4",
+    "margins_cm": {
+      "top": 2.54,
+      "bottom": 2.54,
+      "left": 2.54,
+      "right": 2.54,
+      "header": 1.25,
+      "footer": 1.25
+    },
+    "cover_margins_cm": {
+      "top": 0.75,
+      "bottom": 0.75,
+      "left": 1.25,
+      "right": 1.0
+    },
+    "border": {
+      "style": "single",
+      "width_pt": 2.25,
+      "color": "000000",
+      "offset_from": "page",
+      "space_pt": 24,
+      "sides": [
+        "top",
+        "left",
+        "bottom",
+        "right"
+      ]
+    },
+    "border_sections": "front"
+  },
+  "fonts": {
+    "body": "Times New Roman",
+    "heading": "Times New Roman",
+    "code": "Courier New"
+  },
+  "styles": {
+    "body": {
+      "size_pt": 12.0,
+      "align": "justify",
+      "line_spacing": 1.5,
+      "space_after_pt": 10,
+      "first_line_indent_cm": 1.27
+    },
+    "chapter": {
+      "size_pt": 16,
+      "bold": true,
+      "align": "left",
+      "color": "0F4761",
+      "space_before_pt": 6,
+      "space_after_pt": 18,
+      "all_caps": false
+    },
+    "h1": {
+      "size_pt": 14,
+      "bold": true,
+      "align": "left",
+      "color": "0F4761",
+      "space_before_pt": 12,
+      "space_after_pt": 6,
+      "all_caps": false
+    },
+    "h2": {
+      "size_pt": 12,
+      "bold": true,
+      "align": "left",
+      "color": "0F4761",
+      "space_before_pt": 10,
+      "space_after_pt": 4
+    },
+    "h3": {
+      "size_pt": 12,
+      "bold": true,
+      "underline": true,
+      "align": "left",
+      "space_before_pt": 10,
+      "space_after_pt": 3
+    },
+    "caption": {
+      "size_pt": 12,
+      "bold": true,
+      "italic": false,
+      "align": "center",
+      "space_before_pt": 6,
+      "space_after_pt": 12
+    },
+    "table": {
+      "size_pt": 11,
+      "align": "center"
+    },
+    "code": {
+      "size_pt": 10,
+      "line_spacing": 1.0
+    }
+  },
+  "captions": {
+    "figure_format": "Figure {chapter}.{n} – {text}",
+    "table_format": "Table {chapter}.{n}: {text}",
+    "figure_position": "below",
+    "table_position": "above",
+    "use_word_seq_fields": true,
+    "figure_style": {
+      "bold": true,
+      "italic": true
+    },
+    "table_style": {
+      "bold": true,
+      "italic": false
+    }
+  },
+  "numbering": {
+    "chapter_label": "CHAPTER {n}",
+    "chapter_numerals": "arabic",
+    "section_format": "{chapter}.{n} {TITLE}",
+    "front_matter_pages": "lowerRoman",
+    "main_matter_pages": "decimal",
+    "main_matter_starts_at_chapter_1": true,
+    "chapter_title_format": "{label}: {TITLE}"
+  },
+  "header": {
+    "left": "{title}",
+    "right": "{academic_year}",
+    "italic": true,
+    "size_pt": 12,
+    "rule_pt": 1.5
+  },
+  "footer": {
+    "left": "{dept_short}",
+    "right": "{page}",
+    "size_pt": 12,
+    "rule_pt": 1.5
+  },
+  "front_matter_order": [
+    "cover",
+    "certificate",
+    "declaration",
+    "acknowledgement",
+    "abstract",
+    "toc",
+    "list_of_figures",
+    "list_of_tables"
+  ],
+  "cover": {
+    "university_line": {
+      "size_pt": 16.0,
+      "bold": true,
+      "color": "3A7C22",
+      "align": "center"
+    },
+    "address_line": {
+      "size_pt": 14,
+      "bold": true,
+      "color": "538135",
+      "align": "center"
+    },
+    "title_quote": {
+      "size_pt": 14,
+      "bold": true,
+      "color": "538135"
+    },
+    "degree_block": {
+      "color": "156082",
+      "bold": true
+    },
+    "student_lines": {
+      "color": "C00000",
+      "bold": true
+    },
+    "guide_lines": {
+      "color": "9E7500",
+      "bold": true
+    },
+    "logo_width_cm": 15.4,
+    "logo_university_width_cm": 4.0,
+    "department_line": {
+      "color": "A50000"
+    },
+    "approval_line": {
+      "color": "2E5C8A"
+    }
+  },
+  "front_matter_titles": {
+    "certificate": {
+      "bold": true,
+      "underline": false,
+      "align": "center",
+      "color": "153D63",
+      "size_pt": 18.0
+    },
+    "declaration": {
+      "bold": true,
+      "underline": false,
+      "align": "center",
+      "size_pt": 18.0
+    },
+    "acknowledgement": {
+      "bold": true,
+      "underline": false,
+      "align": "center",
+      "size_pt": 18.0
+    },
+    "abstract": {
+      "bold": true,
+      "underline": false,
+      "align": "center",
+      "size_pt": 18.0
+    },
+    "toc": {
+      "bold": true,
+      "underline": false,
+      "align": "center",
+      "size_pt": 18.0
+    },
+    "list_of_figures": {
+      "bold": true,
+      "underline": false,
+      "align": "center",
+      "size_pt": 18.0
+    },
+    "list_of_tables": {
+      "bold": true,
+      "underline": false,
+      "align": "center",
+      "size_pt": 18.0
+    }
+  },
+  "toc": {
+    "style": "table",
+    "columns": [
+      "Chapter No.",
+      "Description",
+      "Page No."
+    ],
+    "col_widths_pct": [
+      18,
+      66,
+      16
+    ],
+    "all_bold": true,
+    "extra_rows": [],
+    "depth": 3,
+    "title": "CONTENTS",
+    "detailed": true,
+    "borders": "none",
+    "chapter_row_bg": null,
+    "chapter_size_pt": 14,
+    "section_size_pt": 12
+  },
+  "signature_block": {
+    "left": "guide",
+    "right": "hod",
+    "rule_above": true
+  },
+  "standard_chapters": [
+    "INTRODUCTION",
+    "LITERATURE SURVEY",
+    "REQUIREMENT SPECIFICATION",
+    "SYSTEM DESIGN",
+    "AGENT DESIGN AND AI MODEL ARCHITECTURE",
+    "TECHNOLOGY STACK, ALGORITHMS, AND DESIGN PATTERNS",
+    "SYSTEM DEPLOYMENT ARCHITECTURE AND RISK ANALYSIS",
+    "USE CASE ANALYSIS AND USER INTERFACE DESIGN",
+    "ADVANTAGES, LIMITATIONS, AND FUTURE ENHANCEMENTS",
+    "CONCLUSION"
+  ],
+  "back_matter": [
+    "references"
+  ],
+  "references": {
+    "style": "IEEE",
+    "heading": "REFERENCES"
+  },
+  "footer_front": {
+    "center": "{academic_year}",
+    "color": "153D63",
+    "size_pt": 14
+  },
+  "logos": {
+    "college_full": "logos/college_full.png",
+    "college": "logos/college.png",
+    "university": "logos/university.png"
+  },
+  "front_text": {
+    "cover": {
+      "lines_before_title": [
+        "A Major Project Phase – I ({course_code})",
+        "Report on"
+      ],
+      "by": "By",
+      "guidance": "Under the guidance of"
+    },
+    "certificate": {
+      "paragraphs": [
+        "Certified that the project work entitled “{title}” carried out by {students_usn}, bonafide students of {institution_title} in partial fulfilment for the award of {degree} in {branch} of the {university}, Belagavi during the year {academic_year}.",
+        "It is certified that all corrections/suggestions indicated for Internal Assessment have been incorporated in the Report deposited in the departmental library. The project-1 report has been approved as it satisfies the academic requirements in respect of Project work prescribed for the said Degree."
+      ],
+      "signers": [
+        "guide",
+        "hod",
+        "principal"
+      ],
+      "signer_place": "EPCET, Bangalore",
+      "examiners": 2
+    },
+    "declaration": {
+      "paragraphs": [
+        "{I} hereby declare that the project report entitled “{title}”, submitted in partial fulfilment of the requirements for the award of the degree of {degree} in {branch_full} of {university}, Belagavi, is a record of {our} original work carried out under the supervision of {guide_name}, {guide_designation}, Department of {guide_department}.",
+        "{I} further declare that this project report has not been previously formed as the basis for the award of degree. In keeping with the ethical practice in reporting scientific information, due acknowledgements have been made wherever the findings of others have been cited."
+      ],
+      "sign_line": "Signature of the Students"
+    },
+    "acknowledgement": {
+      "paragraphs": [
+        "Any achievement, be it scholastic or otherwise, does not depend solely on the individual efforts but on the guidance, encouragement, and cooperation of intellectuals, elders, and friends. {I} would like to take this opportunity to thank them all.",
+        "{I} would like to express {our} sincere thanks to the management of {institution_title} for providing necessary infrastructure and creating a good environment.",
+        "(({I} express {our} gratitude to {principal}, Principal, who has always been a great source of inspiration.))",
+        "{I} would like to express {our} gratitude towards {our} guide, {guide_name}, {guide_designation}, Department of {guide_department}(( and the project coordinator {coordinator_name}, {coordinator_designation},)) for their valuable guidance and constant supervision in completing the Project Phase-I successfully.",
+        "{I} would like to extend {our} thanks to all the faculty members of the {branch} department for their valuable inputs as reviewers during the project work.",
+        "Finally, {I} would like to thank {our} parents and friends for their support and encouragement in successful completion of the Major Project Phase-I."
+      ]
+    }
+  }
+}

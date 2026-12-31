@@ -1,0 +1,35 @@
+{
+  "additionalProperties": false,
+  "description": "Which model ran a task, with every setting that changes its output (spec 38.3, 39.4).",
+  "properties": {
+    "role": {
+      "title": "Role",
+      "type": "string"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string"
+    },
+    "reasoning": {
+      "title": "Reasoning",
+      "type": "boolean"
+    },
+    "context_tokens": {
+      "title": "Context Tokens",
+      "type": "integer"
+    },
+    "hardware_profile": {
+      "title": "Hardware Profile",
+      "type": "string"
+    }
+  },
+  "required": [
+    "role",
+    "model",
+    "reasoning",
+    "context_tokens",
+    "hardware_profile"
+  ],
+  "title": "ModelProfile",
+  "type": "object"
+}

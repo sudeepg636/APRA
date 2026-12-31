@@ -1,0 +1,251 @@
+{
+  "name": "apra_research",
+  "_source": "APRA research reports: copy of vtu_mini_project with a research-report footer (no department line).",
+  "page": {
+    "size": "A4",
+    "margins_cm": {
+      "top": 1.9,
+      "bottom": 1.9,
+      "left": 2.54,
+      "right": 2.54,
+      "header": 1.25,
+      "footer": 1.3
+    },
+    "cover_margins_cm": {
+      "top": 0.75,
+      "bottom": 0.75,
+      "left": 1.25,
+      "right": 1.0
+    },
+    "border": {
+      "style": "single",
+      "width_pt": 3.0,
+      "color": "000000",
+      "offset_from": "page",
+      "space_pt": 24,
+      "sides": [
+        "top",
+        "left",
+        "bottom",
+        "right"
+      ]
+    }
+  },
+  "fonts": {
+    "body": "Times New Roman",
+    "heading": "Times New Roman",
+    "code": "Courier New"
+  },
+  "styles": {
+    "body": {
+      "size_pt": 12,
+      "align": "justify",
+      "line_spacing": 1.5,
+      "space_after_pt": 4
+    },
+    "chapter": {
+      "size_pt": 16,
+      "bold": true,
+      "align": "center",
+      "all_caps": true,
+      "space_before_pt": 12,
+      "space_after_pt": 12
+    },
+    "h1": {
+      "size_pt": 14,
+      "bold": true,
+      "align": "left",
+      "all_caps": true,
+      "space_before_pt": 12,
+      "space_after_pt": 6
+    },
+    "h2": {
+      "size_pt": 13,
+      "bold": true,
+      "align": "left",
+      "space_before_pt": 10,
+      "space_after_pt": 4
+    },
+    "h3": {
+      "size_pt": 12,
+      "bold": true,
+      "align": "left",
+      "space_before_pt": 8,
+      "space_after_pt": 3
+    },
+    "caption": {
+      "size_pt": 12,
+      "bold": false,
+      "italic": false,
+      "align": "center",
+      "space_before_pt": 4,
+      "space_after_pt": 10
+    },
+    "table": {
+      "size_pt": 12,
+      "align": "center"
+    },
+    "code": {
+      "size_pt": 10,
+      "line_spacing": 1.0
+    }
+  },
+  "captions": {
+    "figure_format": "Figure {chapter}.{n}: {text}",
+    "table_format": "Table {chapter}.{n}: {text}",
+    "figure_position": "below",
+    "table_position": "above",
+    "use_word_seq_fields": true
+  },
+  "numbering": {
+    "chapter_label": "CHAPTER {roman}",
+    "chapter_numerals": "roman",
+    "section_format": "{chapter}.{n} {TITLE}",
+    "front_matter_pages": "lowerRoman",
+    "main_matter_pages": "decimal",
+    "main_matter_starts_at_chapter_1": true
+  },
+  "header": {
+    "enabled_from": "main_matter",
+    "left": "{title|upper}",
+    "right": "{academic_year}",
+    "bottom_rule": true
+  },
+  "footer": {
+    "left": "APRA - report built from verified evidence",
+    "right": "{page}",
+    "top_rule": true
+  },
+  "front_matter_order": [
+    "cover",
+    "certificate",
+    "declaration",
+    "acknowledgement",
+    "abstract",
+    "toc",
+    "list_of_figures",
+    "list_of_tables"
+  ],
+  "cover": {
+    "university_line": {
+      "size_pt": 16,
+      "bold": true,
+      "color": "538135",
+      "align": "center"
+    },
+    "address_line": {
+      "size_pt": 14,
+      "bold": true,
+      "color": "538135",
+      "align": "center"
+    },
+    "title_quote": {
+      "size_pt": 14,
+      "bold": true,
+      "color": "538135"
+    },
+    "degree_block": {
+      "color": "006FC0",
+      "bold": true
+    },
+    "student_lines": {
+      "color": "C00000",
+      "bold": true
+    },
+    "guide_lines": {
+      "color": "9E7500",
+      "bold": true
+    },
+    "logo_width_cm": 13.0,
+    "logo_university_width_cm": 4.0,
+    "department_line": {
+      "color": "A50000"
+    },
+    "approval_line": {
+      "color": "2E5C8A"
+    }
+  },
+  "front_matter_titles": {
+    "certificate": {
+      "color": "006FC0",
+      "underline": true,
+      "bold": true,
+      "align": "center"
+    },
+    "declaration": {
+      "color": "C00000",
+      "underline": true,
+      "bold": true,
+      "align": "center"
+    },
+    "acknowledgement": {
+      "color": "C00000",
+      "underline": true,
+      "bold": true,
+      "align": "center"
+    },
+    "abstract": {
+      "color": "C00000",
+      "underline": true,
+      "bold": true,
+      "align": "center"
+    },
+    "toc": {
+      "bold": true,
+      "align": "center"
+    },
+    "list_of_figures": {
+      "bold": true,
+      "align": "center"
+    },
+    "list_of_tables": {
+      "bold": true,
+      "align": "center"
+    }
+  },
+  "toc": {
+    "style": "table",
+    "columns": [
+      "CHAPTER",
+      "ACTIVITIES",
+      "PAGE NO."
+    ],
+    "col_widths_pct": [
+      20,
+      55,
+      25
+    ],
+    "all_bold": true,
+    "extra_rows": [
+      "REFERENCES",
+      "APPENDIX",
+      "PROJECT GALLERY"
+    ],
+    "depth": 2,
+    "title": "INDEX"
+  },
+  "signature_block": {
+    "left": "guide",
+    "right": "hod",
+    "rule_above": true
+  },
+  "standard_chapters": [
+    "INTRODUCTION",
+    "ANALYSIS AND SYSTEM REQUIREMENT",
+    "SYSTEM DESIGN AND MODELLING",
+    "IMPLEMENTATION",
+    "TESTING & RESULT",
+    "CONCLUSION",
+    "SDG"
+  ],
+  "back_matter": [
+    "references",
+    "appendix",
+    "gallery"
+  ],
+  "references": {
+    "style": "IEEE",
+    "heading": "REFERENCES"
+  },
+  "footer_front": "centered_page"
+}
